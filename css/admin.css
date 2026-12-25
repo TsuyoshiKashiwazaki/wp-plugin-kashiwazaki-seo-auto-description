@@ -1,0 +1,512 @@
+/**
+ * Kashiwazaki SEO Auto Description: 管理画面と編集画面のパネルの見た目。
+ */
+
+.ksad-wrap [hidden],
+.ksad-box [hidden] {
+	display: none !important;
+}
+
+.ksad-wrap .nav-tab-wrapper {
+	margin-bottom: 16px;
+}
+
+.ksad-wrap input[type="text"],
+.ksad-wrap input[type="password"],
+.ksad-wrap select,
+.ksad-box textarea {
+	border-radius: 0;
+}
+
+/* ---- 設定のまとまり ---- */
+
+.ksad-panel {
+	max-width: 1000px;
+	margin: 0 0 16px;
+	padding: 0 20px 8px;
+	border: 1px solid #c3c4c7;
+	background: #fff;
+	box-shadow: 0 1px 1px rgba(0, 0, 0, .04);
+}
+
+.ksad-panel > h2 {
+	margin: 0 -20px;
+	padding: 12px 20px;
+	border-bottom: 1px solid #dcdcde;
+	font-size: 14px;
+}
+
+.ksad-panel .form-table {
+	margin-top: 0;
+}
+
+.ksad-panel .form-table th {
+	width: 240px;
+}
+
+.ksad-inline,
+.ksad-custom-model {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 6px;
+}
+
+.ksad-custom-model {
+	margin-top: 10px;
+}
+
+.ksad-custom-model .description {
+	flex-basis: 100%;
+	margin: 0;
+}
+
+.ksad-test-result {
+	margin: 8px 0 0;
+}
+
+.ksad-test-result:empty,
+.ksad-box .ksad-status:empty {
+	display: none;
+}
+
+.ksad-test-result.is-success,
+.ksad-box .ksad-status.is-success {
+	color: #007017;
+}
+
+.ksad-test-result.is-error,
+.ksad-box .ksad-status.is-error {
+	color: #b32d2e;
+}
+
+.ksad-test-result .ksad-warning,
+.ksad-box .ksad-status .ksad-warning {
+	display: block;
+	margin-top: 4px;
+	color: #996800;
+}
+
+.ksad-paused form {
+	margin: 0 0 8px;
+}
+
+.ksad-wrap .ksad-spinner,
+.ksad-box .ksad-spinner {
+	float: none;
+	margin: 0 6px 0 0;
+	vertical-align: middle;
+}
+
+.ksad-types-tools {
+	margin: 0 0 10px;
+}
+
+.ksad-types-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+	gap: 6px 16px;
+}
+
+.ksad-types-grid label {
+	display: block;
+	overflow-wrap: anywhere;
+}
+
+/* ---- 「？」の説明 ---- */
+
+.ksad-tip {
+	position: relative;
+	display: inline-flex;
+	margin-left: 4px;
+	vertical-align: middle;
+}
+
+.ksad-tip-button {
+	width: 18px;
+	height: 18px;
+	padding: 0;
+	border: 0;
+	border-radius: 50%;
+	background: #dcdcde;
+	color: #3c434a;
+	font-size: 11px;
+	font-weight: 700;
+	line-height: 18px;
+	cursor: help;
+}
+
+.ksad-tip-button:hover,
+.ksad-tip-button:focus-visible {
+	background: #2271b1;
+	color: #fff;
+	outline: 2px solid #2271b1;
+	outline-offset: 2px;
+}
+
+.ksad-tip-text {
+	position: absolute;
+	z-index: 30;
+	bottom: calc(100% + 8px);
+	left: -6px;
+	display: none;
+	width: max-content;
+	max-width: min(300px, 70vw);
+	margin-left: calc(var(--ksad-tip-shift, 0px) * -1);
+	padding: 8px 12px;
+	background: #1d2327;
+	color: #fff;
+	box-shadow: 0 2px 8px rgba(0, 0, 0, .25);
+	font-size: 12px;
+	font-weight: 400;
+	line-height: 1.6;
+	text-align: left;
+	white-space: normal;
+}
+
+.ksad-tip-text::after {
+	content: "";
+	position: absolute;
+	top: 100%;
+	left: calc(9px + var(--ksad-tip-shift, 0px));
+	border: 6px solid transparent;
+	border-top-color: #1d2327;
+}
+
+.ksad-tip:hover .ksad-tip-text,
+.ksad-tip:focus-within .ksad-tip-text {
+	display: block;
+}
+
+/* ---- 一括ディスクリプション生成＆登録 ---- */
+
+.ksad-lead {
+	margin: 12px 0;
+}
+
+/* 設定タブの説明文は、下のパネルと同じ幅で折り返す */
+.ksad-lead-settings {
+	box-sizing: border-box;
+	max-width: 1042px;
+}
+
+.ksad-filter,
+.ksad-bulk-actions {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px;
+	margin: 0 0 12px;
+}
+
+.ksad-filter {
+	gap: 8px 16px;
+}
+
+.ksad-field {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	max-width: 100%;
+}
+
+.ksad-field label {
+	font-weight: 600;
+	white-space: nowrap;
+}
+
+.ksad-field select {
+	min-width: 0;
+	max-width: 100%;
+}
+
+.ksad-action,
+.ksad-select-tools {
+	display: inline-flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 4px;
+}
+
+.ksad-select-tools {
+	margin-left: 4px;
+	padding-left: 12px;
+	border-left: 1px solid #c3c4c7;
+}
+
+.ksad-selected-count,
+.ksad-total {
+	color: #50575e;
+}
+
+.ksad-total {
+	margin-left: auto;
+}
+
+.ksad-progress {
+	margin: 0 0 12px;
+	padding: 12px 16px;
+	border: 1px solid #c3c4c7;
+	background: #fff;
+}
+
+.ksad-progress-head {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px 12px;
+	margin-bottom: 8px;
+}
+
+.ksad-progress-head .button {
+	margin-left: auto;
+}
+
+.ksad-progress-track {
+	height: 10px;
+	overflow: hidden;
+	background: #dcdcde;
+}
+
+.ksad-progress-bar {
+	width: 0;
+	height: 100%;
+	background: #2271b1;
+	transition: width .2s;
+}
+
+.ksad-progress.is-warning .ksad-progress-bar {
+	background: #996800;
+}
+
+.ksad-progress-log {
+	max-height: 180px;
+	margin: 8px 0 0;
+	overflow-y: auto;
+	font-size: 12px;
+}
+
+.ksad-progress-log:empty {
+	display: none;
+}
+
+.ksad-progress-log li {
+	margin: 0;
+	padding: 3px 0;
+	border-bottom: 1px solid #f0f0f1;
+}
+
+.ksad-progress-log li.is-success {
+	color: #007017;
+}
+
+.ksad-progress-log li.is-warning {
+	color: #996800;
+}
+
+.ksad-progress-log li.is-error {
+	color: #b32d2e;
+}
+
+.ksad-table-wrap {
+	overflow-x: auto;
+}
+
+.ksad-table {
+	min-width: 900px;
+}
+
+.ksad-table .ksad-col-id {
+	width: 64px;
+}
+
+.ksad-table .ksad-col-type {
+	width: 120px;
+}
+
+.ksad-table .ksad-col-date {
+	width: 100px;
+}
+
+.ksad-table .ksad-col-description {
+	width: 28%;
+}
+
+.ksad-table .ksad-col-excerpt {
+	width: 18%;
+}
+
+.ksad-table .ksad-col-view {
+	width: 48px;
+	text-align: center;
+}
+
+.ksad-table td {
+	overflow-wrap: anywhere;
+}
+
+.ksad-clip {
+	display: -webkit-box;
+	overflow: hidden;
+	line-height: 1.5;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 3;
+}
+
+.ksad-clip.is-open {
+	display: block;
+	overflow: visible;
+	-webkit-line-clamp: unset;
+}
+
+.ksad-length {
+	color: #646970;
+	font-size: 12px;
+}
+
+.ksad-empty {
+	color: #8c8f94;
+}
+
+.ksad-same {
+	color: #007017;
+}
+
+.ksad-table tbody tr.ksad-row-busy > * {
+	background: #f0f6fc;
+}
+
+/* ---- 編集画面のパネル ---- */
+
+.ksad-box .ksad-label {
+	display: block;
+	margin: 0 0 4px;
+	font-weight: 600;
+}
+
+/* 文章の長さに合わせて、欄の高さが伸びる（6 行から、画面の高さの 7 割まで） */
+.ksad-box .ksad-text {
+	box-sizing: border-box;
+	width: 100%;
+	field-sizing: content;
+	min-height: calc(9.6em + 6px);
+	max-height: 70vh;
+	font-size: 13px;
+	line-height: 1.6;
+}
+
+.ksad-box .ksad-count {
+	margin: 4px 0 8px;
+	color: #646970;
+	font-size: 12px;
+}
+
+.ksad-box .ksad-hint {
+	margin: 0 0 8px;
+	color: #646970;
+	font-size: 12px;
+}
+
+.ksad-box .ksad-actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+	margin: 0 0 8px;
+}
+
+.ksad-box .ksad-actions .button-primary {
+	flex: 1 1 auto;
+	justify-content: center;
+	text-align: center;
+}
+
+.ksad-box .ksad-status {
+	margin: 0 0 8px;
+	font-size: 12px;
+}
+
+.ksad-box .ksad-notice {
+	margin: 0 0 10px;
+	padding: 8px 10px;
+	border: 1px solid #dba617;
+	background: #fcf9e8;
+	font-size: 12px;
+}
+
+.ksad-box .ksad-log {
+	font-size: 12px;
+}
+
+.ksad-box .ksad-log summary {
+	color: #646970;
+	cursor: pointer;
+}
+
+.ksad-box .ksad-log-body {
+	max-height: 140px;
+	margin: 6px 0;
+	padding: 6px 8px;
+	overflow-y: auto;
+	border: 1px solid #dcdcde;
+	background: #f6f7f7;
+	font-size: 11px;
+	word-break: break-all;
+}
+
+.ksad-box .ksad-log-body:empty::before {
+	content: "まだログはありません。";
+	color: #8c8f94;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.ksad-progress-bar {
+		transition: none;
+	}
+}
+
+@media screen and (max-width: 782px) {
+	.ksad-panel .form-table th {
+		width: auto;
+	}
+
+	/* 狭い画面では、「？」の説明を項目の幅いっぱいに出す（画面の外にはみ出さないように） */
+	.ksad-panel .form-table th,
+	.ksad-filter,
+	.ksad-bulk-actions {
+		position: relative;
+	}
+
+	.ksad-tip {
+		position: static;
+	}
+
+	.ksad-tip-text {
+		top: 100%;
+		right: 0;
+		bottom: auto;
+		left: 0;
+		width: auto;
+		max-width: none;
+		margin-left: 0;
+	}
+
+	.ksad-tip-text::after {
+		display: none;
+	}
+
+	.ksad-select-tools {
+		margin-left: 0;
+		padding-left: 0;
+		border-left: 0;
+	}
+
+	.ksad-total {
+		margin-left: 0;
+	}
+
+	/* 狭い画面でも、一覧は横に送って見る表のままにする（新しい WordPress は、一覧の行を縦に並べ替えるため） */
+	.ksad-table thead tr,
+	.ksad-table tbody tr {
+		display: table-row;
+	}
+}

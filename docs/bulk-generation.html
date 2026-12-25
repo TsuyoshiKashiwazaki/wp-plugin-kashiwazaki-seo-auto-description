@@ -11,12 +11,14 @@
     <nav class="sidebar">
         <div class="sidebar-header">
             <h2 style="color:#fff;">Auto Description</h2>
-            <span class="version">v1.0.1</span>
+            <span class="version">v1.0.2</span>
             <img src="images/main-visual.png" alt="" style="width:100%;border-radius:4px;margin-top:8px;">
         </div>
         <ul>
             <li><a href="index.html">概要</a></li>
             <li><a href="setup.html">インストール・初期設定</a></li>
+            <li><a href="settings.html">設定画面</a></li>
+            <li><a href="editor.html">編集画面での生成</a></li>
             <li><a href="bulk-generation.html">一括ディスクリプション生成</a></li>
             <li><a href="troubleshooting.html">トラブルシューティング</a></li>
         </ul>
@@ -24,34 +26,74 @@
     <main class="content">
         <h1>一括ディスクリプション生成</h1>
 
-        <p class="lead">複数の投稿に対してAIディスクリプションを一括生成し、抜粋フィールドに登録する機能を解説します。</p>
+        <p class="lead">公開済みの記事をまとめて選び、ディスクリプションを生成・保存します。保存したディスクリプションは、抜粋にまとめて登録できます。</p>
 
-        <h2>一括生成画面の概要</h2>
-        <div class="feature-cards">
-            <div class="feature-card">
-                <h3>フィルター＆ソート</h3>
-                <p>投稿タイプ・生成状態・抜粋状態でフィルター。ID・タイトル・日付等でソート</p>
-            </div>
-            <div class="feature-card">
-                <h3>一括AI生成</h3>
-                <p>選択した投稿を順番にAI処理。プログレスバーとリアルタイムログ付き</p>
-            </div>
-            <div class="feature-card">
-                <h3>抜粋一括登録</h3>
-                <p>生成済みディスクリプションを投稿の抜粋フィールドに一括コピー</p>
-            </div>
-        </div>
+        <figure class="infographic">
+            <img src="images/infographics/bulk-flow.png" alt="一括生成と抜粋登録の流れ。絞り込む、記事を選ぶ、生成する、結果を確かめる、抜粋に登録する、の 5 つの手順" class="lightbox-trigger">
+            <figcaption>一括生成と抜粋登録の流れ</figcaption>
+        </figure>
 
-        <h2>一括生成画面</h2>
-        <div class="screenshot">
-            <img src="images/screenshots/02-bulk-page.png" alt="一括生成画面" class="lightbox-trigger">
-        </div>
+        <h2>画面を開く</h2>
+        <p>左メニューの「Kashiwazaki SEO Auto Description」を開き、「一括ディスクリプション生成＆登録」タブを押します。この画面を使えるのは、管理者です。</p>
+        <p>API キーを登録していないときは、「OpenAI の API キーが未設定のため、生成はできません。「設定」タブで登録してください。」と表示されます。先に<a href="setup.html">API キーを登録</a>してください。</p>
 
-        <h2>フィルター機能</h2>
+        <h2>一覧の見方</h2>
+        <figure class="screenshot">
+            <img src="images/screenshots/20-bulk-fulltext.png" alt="記事の一覧。ID、タイトル、公開日、ディスクリプション、抜粋、表示の列がある。2 行目の記事は「全文を表示」を押して、文章の全体が表示されている" class="lightbox-trigger">
+            <figcaption>記事の一覧。長い文章は 3 行で省略され、「全文を表示」を押すと全体が表示されます</figcaption>
+        </figure>
         <table>
             <thead>
                 <tr>
-                    <th style="width:25%;">フィルター</th>
+                    <th style="width:24%;">列</th>
+                    <th>説明</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>チェック欄</td>
+                    <td>処理する記事を選びます。見出しのチェック欄を押すと、表示中の記事をすべて選べます</td>
+                </tr>
+                <tr>
+                    <td>ID</td>
+                    <td>記事の ID です</td>
+                </tr>
+                <tr>
+                    <td>タイトル</td>
+                    <td>押すと、その記事の編集画面が新しいタブで開きます</td>
+                </tr>
+                <tr>
+                    <td>投稿タイプ</td>
+                    <td>投稿タイプで「すべて」を選んでいるときだけ表示されます</td>
+                </tr>
+                <tr>
+                    <td>公開日</td>
+                    <td>記事の公開日です</td>
+                </tr>
+                <tr>
+                    <td>ディスクリプション</td>
+                    <td>保存してある文章と、その文字数です。まだないときは「未生成」と表示されます</td>
+                </tr>
+                <tr>
+                    <td>抜粋</td>
+                    <td>記事の抜粋です。ないときは「なし」、ディスクリプションと同じ文章が入っているときは「ディスクリプションと同じ」と表示されます</td>
+                </tr>
+                <tr>
+                    <td>表示</td>
+                    <td>押すと、公開されているページが新しいタブで開きます</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <p>「ID」「タイトル」「公開日」「ディスクリプション」「抜粋」の見出しを押すと、並べ替えができます。もう一度押すと、順番が逆になります。「ディスクリプション」「抜粋」で並べ替えると、文章がある記事とない記事に分かれて並びます。</p>
+        <p>右上の「全 ○ 件」は、条件に合う記事の数です。記事が表示件数より多いときは、表の下にページを送るボタンが表示されます。</p>
+
+        <h2>記事を絞り込む</h2>
+        <p>一覧に出るのは、公開済みの記事です（下書きや予約投稿、メディアは出ません）。項目を選んでから「絞り込み」を押すと、条件に合う記事だけが表示されます。</p>
+        <table>
+            <thead>
+                <tr>
+                    <th style="width:22%;">項目</th>
                     <th style="width:30%;">選択肢</th>
                     <th>説明</th>
                 </tr>
@@ -59,131 +101,313 @@
             <tbody>
                 <tr>
                     <td>投稿タイプ</td>
-                    <td>すべて / 個別タイプ</td>
-                    <td>対象の投稿タイプで絞り込み</td>
+                    <td>すべて／投稿タイプごと</td>
+                    <td>かっこの中の数字は、その投稿タイプの公開済みの記事の数です</td>
                 </tr>
                 <tr>
-                    <td>Desc</td>
-                    <td>すべて / 生成済み / 未生成</td>
-                    <td>ディスクリプション生成状態で絞り込み</td>
+                    <td>ディスクリプション</td>
+                    <td>すべて／生成済み／未生成</td>
+                    <td>ディスクリプションがある記事・ない記事で絞り込みます</td>
                 </tr>
                 <tr>
                     <td>抜粋</td>
-                    <td>すべて / あり / なし</td>
-                    <td>抜粋フィールドの有無で絞り込み</td>
+                    <td>すべて／あり／なし</td>
+                    <td>抜粋がある記事・ない記事で絞り込みます</td>
                 </tr>
                 <tr>
                     <td>表示件数</td>
-                    <td>20 / 50 / 100 / すべて</td>
-                    <td>1ページの表示件数</td>
+                    <td>20 件／50 件／100 件／すべて</td>
+                    <td>1 ページに表示する記事の数です</td>
                 </tr>
             </tbody>
         </table>
+        <figure class="screenshot">
+            <img src="images/screenshots/11-bulk-filter.png" alt="ディスクリプションを「未生成」にして絞り込んだ一覧。未生成の記事が 3 件だけ表示されている" class="lightbox-trigger">
+            <figcaption>ディスクリプションを「未生成」にして絞り込んだところ</figcaption>
+        </figure>
 
-        <h2>投稿の選択方法</h2>
+        <p>条件に合う記事がないときは、「条件に合う記事がありません。」と表示されます。</p>
+
+        <h2>記事を選ぶ</h2>
+        <p>処理したい記事のチェック欄にチェックを入れます。まとめて選ぶボタンも使えます。</p>
         <table>
             <thead>
                 <tr>
-                    <th style="width:35%;">ボタン</th>
-                    <th>動作</th>
+                    <th style="width:24%;">ボタン</th>
+                    <th>動き</th>
                 </tr>
             </thead>
             <tbody>
                 <tr>
-                    <td>全選択</td>
-                    <td>表示中の全投稿を選択</td>
+                    <td>すべて選択</td>
+                    <td>いま表示しているページの記事を、すべて選びます</td>
                 </tr>
                 <tr>
-                    <td>全解除</td>
-                    <td>すべてのチェックを外す</td>
+                    <td>選択を解除</td>
+                    <td>すべてのチェックを外します</td>
                 </tr>
                 <tr>
-                    <td>Desc未生成を選択</td>
-                    <td>ディスクリプション未生成の投稿のみ選択</td>
+                    <td>未生成を選択</td>
+                    <td>ディスクリプションがまだない記事だけを選びます</td>
                 </tr>
                 <tr>
-                    <td>Desc生成済みを選択</td>
-                    <td>ディスクリプション生成済みの投稿のみ選択</td>
+                    <td>生成済みを選択</td>
+                    <td>ディスクリプションがある記事だけを選びます</td>
+                </tr>
+            </tbody>
+        </table>
+        <figure class="screenshot">
+            <img src="images/screenshots/12-bulk-selected.png" alt="「未生成を選択」を押した一覧。未生成の 3 件にチェックが入り、「3 件を選択中」と表示されている" class="lightbox-trigger">
+            <figcaption>「未生成を選択」を押したところ。選んだ件数が、ボタンの右に表示されます</figcaption>
+        </figure>
+        <div class="callout callout-note">
+            <p class="callout-title">選べる範囲</p>
+            <p>選べるのは、いま表示しているページの記事です。たくさんの記事を一度に処理したいときは、表示件数を増やしてから選びます。1 件も選んでいないときは、「ディスクリプションを生成」「ディスクリプションを抜粋に登録」は押せません。</p>
+        </div>
+
+        <h2 id="generate">ディスクリプションを生成する</h2>
+        <div class="step">
+            <span class="step-number">1</span>
+            <div class="step-content">
+                <p>記事を選んで、「ディスクリプションを生成」を押します。</p>
+            </div>
+        </div>
+        <div class="step">
+            <span class="step-number">2</span>
+            <div class="step-content">
+                <p>確認が表示されます。内容を確かめて、「OK」を押します。</p>
+            </div>
+        </div>
+        <div class="step">
+            <span class="step-number">3</span>
+            <div class="step-content">
+                <p>1 件ずつ順番に処理されます。進み具合と、1 件ごとの結果が表示されます。</p>
+            </div>
+        </div>
+        <div class="step">
+            <span class="step-number">4</span>
+            <div class="step-content">
+                <p>「完了しました（成功 ○ 件）」と表示されれば、終わりです。</p>
+            </div>
+        </div>
+        <table>
+            <thead>
+                <tr>
+                    <th style="width:56%;">確認に出る文</th>
+                    <th>意味</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>○ 件のディスクリプションを生成して保存します。</td>
+                    <td>選んだ記事の数です</td>
+                </tr>
+                <tr>
+                    <td>このうち ○ 件は生成済みで、新しい文章に置き換わります。</td>
+                    <td>選んだ中に、すでにディスクリプションがある記事が入っています。その記事の文章は、新しい文章に置き換わります</td>
+                </tr>
+                <tr>
+                    <td>1 件ごとに OpenAI の利用料金がかかります。始めてよろしいですか？</td>
+                    <td>選んだ記事の数だけ、OpenAI の利用料金がかかります</td>
+                </tr>
+            </tbody>
+        </table>
+        <figure class="screenshot">
+            <img src="images/screenshots/13-bulk-progress.png" alt="処理中の画面。「ディスクリプションを生成しています… 1 / 3」という表示と、進み具合の棒、「中止」ボタンがある。1 件目の結果が記録されている" class="lightbox-trigger">
+            <figcaption>処理中の表示。終わった記事から、一覧の文章が書き換わります</figcaption>
+        </figure>
+        <figure class="screenshot">
+            <img src="images/screenshots/14-bulk-done.png" alt="完了した画面。「完了しました（成功 3 件）3 / 3」と表示され、3 件の結果が記録されている。一覧の 3 件にディスクリプションが入っている" class="lightbox-trigger">
+            <figcaption>完了したときの表示</figcaption>
+        </figure>
+        <div class="callout callout-warning">
+            <p class="callout-title">処理中はページを離れない</p>
+            <p>処理中に、ページを閉じたり、ほかのページへ移動したりしないでください。離れようとすると、「処理の途中です。このページを離れると、残りの記事は処理されません。」と確認が出ます。離れた場合でも、そこまでに終わった記事の文章は保存されています。</p>
+        </div>
+        <div class="callout callout-warning">
+            <p class="callout-title">生成済みの記事を選んだとき</p>
+            <p>生成済みの記事の文章は、新しい文章に置き換わり、元には戻せません。まだ作っていない記事だけを処理したいときは、「未生成を選択」を使ってください。</p>
+        </div>
+
+        <h3>途中でやめる</h3>
+        <p>処理中に「中止」を押すと、「中止します。処理中の 1 件が終わると止まります。」と記録され、処理中の 1 件が終わったところで止まります。そこまでに終わった記事の文章は、保存されています。</p>
+
+        <h3>失敗したとき</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th style="width:44%;">状況</th>
+                    <th>動き</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>OpenAI が混み合っている、一時的な障害が起きているなど、時間をおけば直りそうな失敗</td>
+                    <td>理由のあとに「10 秒後にもう一度試します。」と表示され、10 秒待って、1 回だけやり直します</td>
+                </tr>
+                <tr>
+                    <td>API キーが正しくない、利用残高がないなど、続けても同じ失敗になる</td>
+                    <td>「このまま続けても同じ失敗になるため、残りの処理を止めました。」と表示され、そこで止まります</td>
+                </tr>
+                <tr>
+                    <td>失敗が続いた</td>
+                    <td>「失敗が続いたため、残りの処理を止めました。時間をおいてやり直してください。」と表示され、そこで止まります</td>
+                </tr>
+                <tr>
+                    <td>その記事だけの問題（本文がない、など）</td>
+                    <td>その記事は失敗として記録され、次の記事へ進みます</td>
                 </tr>
             </tbody>
         </table>
 
-        <h2>一括生成の実行手順</h2>
+        <p>止まったときは、原因を直してから、残りの記事を選び直して、もう一度実行します。くわしくは<a href="troubleshooting.html#stopped">トラブルシューティング</a>をご覧ください。</p>
+
+        <h2 id="excerpt">抜粋に登録する</h2>
+        <p>保存したディスクリプションを、記事の抜粋に書き込みます。抜粋をページの説明文として出力するテーマや SEO プラグインでは、登録した文章が、そのままページの説明文になります。</p>
         <div class="step">
             <span class="step-number">1</span>
-            <div class="step-body">
-                <p>フィルターで対象投稿を絞り込む</p>
+            <div class="step-content">
+                <p>登録したい記事を選びます。「生成済みを選択」を使うと、ディスクリプションがある記事だけを選べます。</p>
             </div>
         </div>
         <div class="step">
             <span class="step-number">2</span>
-            <div class="step-body">
-                <p>チェックボックスまたはショートカットボタンで投稿を選択</p>
+            <div class="step-content">
+                <p>「ディスクリプションを抜粋に登録」を押します。</p>
             </div>
         </div>
         <div class="step">
             <span class="step-number">3</span>
-            <div class="step-body">
-                <p>「&#10024; ディスクリプション生成」ボタンをクリック</p>
+            <div class="step-content">
+                <p>確認が表示されます。内容を確かめて、「OK」を押します。</p>
             </div>
         </div>
         <div class="step">
             <span class="step-number">4</span>
-            <div class="step-body">
-                <p>プログレスバーとログがリアルタイム表示される（1秒間隔で順次処理）</p>
+            <div class="step-content">
+                <p>「完了しました（成功 ○ 件）」と表示されれば、終わりです。抜粋の列が「ディスクリプションと同じ」に変わります。</p>
             </div>
         </div>
-        <div class="step">
-            <span class="step-number">5</span>
-            <div class="step-body">
-                <p>全件完了後、各投稿のステータスが &#10003;（成功）/ &#10007;（失敗）で更新される</p>
-            </div>
-        </div>
-
-        <h2>抜粋への一括登録</h2>
-        <div class="step">
-            <span class="step-number">1</span>
-            <div class="step-body">
-                <p>ディスクリプション生成済みの投稿を選択（「Desc生成済みを選択」ボタンが便利）</p>
-            </div>
-        </div>
-        <div class="step">
-            <span class="step-number">2</span>
-            <div class="step-body">
-                <p>「&#128221; ディスクリプション→抜粋に登録」ボタンをクリック</p>
-            </div>
-        </div>
-        <div class="step">
-            <span class="step-number">3</span>
-            <div class="step-body">
-                <p>確認ダイアログで「OK」をクリック</p>
-            </div>
-        </div>
-        <div class="step">
-            <span class="step-number">4</span>
-            <div class="step-body">
-                <p>生成済みディスクリプションが各投稿のexcerptフィールドにコピーされる</p>
-            </div>
-        </div>
-
-        <div class="callout callout-tip">
-            <p>大量の投稿を処理する場合は、フィルターで「未生成」に絞り込んでから一括生成すると効率的です。処理中はブラウザのタブを閉じないでください。</p>
-        </div>
-
-        <h2>一括生成の処理フロー</h2>
-        <figure class="infographic">
-            <img src="images/infographics/bulk-flow.png" alt="一括生成の処理フロー">
-            <figcaption>一括生成の処理フロー</figcaption>
+        <table>
+            <thead>
+                <tr>
+                    <th style="width:56%;">確認に出る文</th>
+                    <th>意味</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>○ 件の抜粋に、ディスクリプションを登録します。</td>
+                    <td>登録する記事の数です</td>
+                </tr>
+                <tr>
+                    <td>このうち ○ 件は、いま入っている抜粋が上書きされます。</td>
+                    <td>別の文章が入っている抜粋の数です。その抜粋は、ディスクリプションに置き換わります</td>
+                </tr>
+                <tr>
+                    <td>ディスクリプションが未生成の ○ 件は、登録せずに飛ばします。</td>
+                    <td>選んだ中に、ディスクリプションがない記事が入っています。その記事は何もしません</td>
+                </tr>
+                <tr>
+                    <td>記事の更新日は変わりません。<br>記事の更新日は、登録した日時になります。</td>
+                    <td>設定画面の<a href="settings.html#data">「記事の更新日」</a>の設定によって、どちらかが表示されます</td>
+                </tr>
+            </tbody>
+        </table>
+        <figure class="screenshot">
+            <img src="images/screenshots/15-bulk-excerpt.png" alt="抜粋に登録したあとの画面。「完了しました（成功 6 件）6 / 6」と表示され、記録に「抜粋に登録しました。」「すでに同じ内容が登録されています。」が並んでいる。抜粋の列はすべて「ディスクリプションと同じ」になっている" class="lightbox-trigger">
+            <figcaption>抜粋に登録したあとの表示。抜粋の列が「ディスクリプションと同じ」になります</figcaption>
         </figure>
+        <div class="callout callout-warning">
+            <p class="callout-title">上書きした抜粋は、元に戻せません</p>
+            <p>別の文章が入っている抜粋は、ディスクリプションに置き換わり、元には戻せません。手で書いた抜粋を残したい記事は、選択から外してください。いま入っている抜粋は、一覧の「抜粋」の列で確かめられます。</p>
+        </div>
+        <div class="callout callout-note">
+            <p class="callout-title">ページの説明文になるかどうか</p>
+            <p>このプラグイン自体は、ページに説明文を出力しません。お使いのテーマや SEO プラグインが、抜粋を説明文として出力するかどうかは、それぞれの説明で確かめてください。出力しない場合は、抜粋に登録しただけでは、ページの説明文は変わりません。</p>
+        </div>
+
+        <p>記録に出る文は、次のとおりです。</p>
+        <table>
+            <thead>
+                <tr>
+                    <th style="width:44%;">記録に出る文</th>
+                    <th>意味</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>抜粋に登録しました。</td>
+                    <td>抜粋に、ディスクリプションを書き込みました</td>
+                </tr>
+                <tr>
+                    <td>すでに同じ内容が登録されています。</td>
+                    <td>抜粋に同じ文章が入っていたので、何も変えていません</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <p>選んだ記事のどれにもディスクリプションがないときは、「選んだ記事には、ディスクリプションがまだありません。先に「ディスクリプションを生成」を行ってください。」と表示され、何も行われません。</p>
+
+        <h2>結果の見方</h2>
+        <p>処理が終わると、進み具合の欄に結果が表示されます。</p>
+        <table>
+            <thead>
+                <tr>
+                    <th style="width:56%;">表示</th>
+                    <th>意味</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>完了しました（成功 ○ 件）</td>
+                    <td>選んだ記事を、最後まで処理しました</td>
+                </tr>
+                <tr>
+                    <td>途中で止めました（成功 ○ 件・失敗 ○ 件・未処理 ○ 件）</td>
+                    <td>続けられない失敗があったため、途中で止まりました</td>
+                </tr>
+                <tr>
+                    <td>中止しました（成功 ○ 件・未処理 ○ 件）</td>
+                    <td>「中止」を押して止めました</td>
+                </tr>
+            </tbody>
+        </table>
+        <table>
+            <thead>
+                <tr>
+                    <th style="width:24%;">数字</th>
+                    <th>意味</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>成功</td>
+                    <td>生成または登録ができた記事の数です</td>
+                </tr>
+                <tr>
+                    <td>失敗</td>
+                    <td>失敗した記事の数です。理由は、1 件ごとの記録に表示されます</td>
+                </tr>
+                <tr>
+                    <td>対象外</td>
+                    <td>抜粋への登録で、ディスクリプションがないために飛ばした記事の数です</td>
+                </tr>
+                <tr>
+                    <td>未処理</td>
+                    <td>止まった・中止したために、まだ処理していない記事の数です</td>
+                </tr>
+            </tbody>
+        </table>
 
         <nav class="page-nav">
-            <a href="setup.html" class="prev">&laquo; インストール・初期設定</a>
+            <a href="editor.html" class="prev">&laquo; 編集画面での生成</a>
             <a href="troubleshooting.html" class="next">トラブルシューティング &raquo;</a>
         </nav>
 
         <footer class="manual-footer">
             <p>作者: <a href="https://www.tsuyoshikashiwazaki.jp/profile/" target="_blank" rel="noopener">柏崎剛（Tsuyoshi Kashiwazaki）</a></p>
-            <p>プラグイン: Kashiwazaki SEO Auto Description v1.0.1</p>
+            <p>プラグイン: Kashiwazaki SEO Auto Description v1.0.2</p>
         </footer>
     </main>
     <div class="lightbox"></div>

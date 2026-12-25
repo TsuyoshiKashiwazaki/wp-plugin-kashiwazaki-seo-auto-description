@@ -2,116 +2,185 @@
 
 if (!defined('ABSPATH')) exit;
 
+/**
+ * 利用できる AI モデルの一覧と、モデルごとのリクエストの組み立て方を持つ。
+ */
 class KashiwazakiSEODescription_Models {
 
-    private $default_model = null;
+    const DEFAULT_MODEL    = 'gpt-6-luna';
+    const CUSTOM_VALUE     = '__custom__';
+    const PAUSED_TRANSIENT = 'kashiwazaki_seo_description_paused_models';
+    const PAUSE_SECONDS    = 3600;
+    const ID_HINT          = '半角の英数字と、記号 . _ : / - が使えます（100 文字まで）。';
 
-    public function __construct() {
-
-    }
-
-    public function load_models_from_file($api_provider = 'openai') {
-        $available_models = array(
-            'gpt-4.1-nano' => 'GPT-4.1 Nano - 最も経済的',
-            'gpt-4.1-mini' => 'GPT-4.1 Mini - コストパフォーマンスが良い',
-            'gpt-4.1' => 'GPT-4.1 - 高性能'
+    /**
+     * 設定画面の選択肢に出すモデル。
+     * effort は Chat Completions の reasoning_effort に渡す値。
+     *
+     * @return array
+     */
+    public function get_models() {
+        return array(
+            'gpt-6-luna' => array(
+                'label'  => 'GPT-6 Luna（低コスト・おすすめ）',
+                'effort' => 'none',
+            ),
+            'gpt-6.1-terra' => array(
+                'label'  => 'GPT-6.1 Terra（より自然な文章）',
+                'effort' => 'none',
+            ),
+            'gpt-6.2-sol' => array(
+                'label'  => 'GPT-6.2 Sol（高性能）',
+                'effort' => 'low',
+            ),
         );
-        
-        return $available_models;
-
     }
 
-    public function get_default_model($api_provider = 'openai') {
-        return 'gpt-4.1-nano';
+    public function get_default_model() {
+        return self::DEFAULT_MODEL;
     }
 
-    public function get_excluded_models() {
-        return array();
+    /**
+     * OpenAI が提供を終了した（または終了を予告した）モデルか。
+     * これらは保存されていても、既定のモデルに読み替える。
+     */
+    public function is_retired($model_id) {
+        $model_id = strtolower(trim((string) $model_id));
+        $retired  = array(
+            'gpt-4.1-nano',
+            'gpt-4.1-nano-2025-04-14',
+            'gpt-4.1-mini',
+            'gpt-4.1-mini-2025-04-14',
+            'gpt-4.1',
+            'gpt-4.1-2025-04-14',
+        );
+        return in_array($model_id, $retired, true);
     }
 
-    public function add_to_excluded_models($model_id) {
-        // GPTモデルでは除外機能を使用しない
-    }
-
-    public function remove_from_excluded_models($model_id) {
-        $excluded_models = $this->get_excluded_models();
-        $key = array_search($model_id, $excluded_models);
-        if ($key !== false) {
-            unset($excluded_models[$key]);
-            update_option('kashiwazaki_seo_description_excluded_models', array_values($excluded_models));
+    /**
+     * モデル ID として使える文字だけかを確かめて返す。使えない形なら空文字。
+     */
+    public function sanitize_model_id($raw) {
+        $model_id = trim((string) $raw);
+        if ($model_id === '' || !preg_match('/^[A-Za-z0-9][A-Za-z0-9._:\/-]{0,99}$/', $model_id)) {
+            return '';
         }
+        return $model_id;
     }
 
-    public function restore_all_excluded_models() {
-        $excluded_models = $this->get_excluded_models();
-        $count = count($excluded_models);
-
-        if ($count > 0) {
-            update_option('kashiwazaki_seo_description_excluded_models', array());
-            update_option('kashiwazaki_seo_description_model_errors', array());
+    /**
+     * 保存されている値から、実際に使うモデル ID を決める。
+     * 未設定・提供終了のモデル・使えない形の値は、既定のモデルにする。
+     */
+    public function resolve_model($saved = null) {
+        if ($saved === null) {
+            $saved = get_option('kashiwazaki_seo_description_model', '');
         }
-
-        return $count;
+        $model_id = $this->sanitize_model_id($saved);
+        if ($model_id === '' || $this->is_retired($model_id)) {
+            return self::DEFAULT_MODEL;
+        }
+        return $model_id;
     }
 
-    public function get_all_models_with_status() {
-        $models_file = KASHIWAZAKI_SEO_DESCRIPTION_PLUGIN_DIR . 'models.txt';
-        $all_models = array();
-        $excluded_models = $this->get_excluded_models();
-        $error_info = get_option('kashiwazaki_seo_description_model_errors', array());
+    /**
+     * 一覧にあるモデルか（「その他」で入力したモデルは false）。
+     */
+    public function is_listed($model_id) {
+        $models = $this->get_models();
+        return isset($models[$model_id]);
+    }
 
-        if (!file_exists($models_file)) {
+    /**
+     * モデルに渡す reasoning_effort。一覧にないモデルには付けない（空文字）。
+     */
+    public function get_reasoning_effort($model_id) {
+        $models = $this->get_models();
+        return isset($models[$model_id]) ? $models[$model_id]['effort'] : '';
+    }
+
+    public function get_model_label($model_id) {
+        $models = $this->get_models();
+        return isset($models[$model_id]) ? $models[$model_id]['label'] : $model_id;
+    }
+
+    /* ------------------------------------------------------------------
+     * 使えないモデルの見合わせ
+     * ------------------------------------------------------------------ */
+
+    /**
+     * OpenAI から「このモデルは使えない」と返されて、いま使用を見合わせているモデル。
+     *
+     * @return array モデル ID => 見合わせを終える時刻（UNIX 時間）
+     */
+    public function get_paused_models() {
+        $saved = get_transient(self::PAUSED_TRANSIENT);
+        if (!is_array($saved)) {
             return array();
         }
 
-        $lines = file($models_file, FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES);
-
-        foreach ($lines as $line) {
-            $line = trim($line);
-            if (empty($line) || strpos($line, '#') === 0) continue;
-
-            $parts = explode('|', $line);
-            if (count($parts) >= 2) {
-                $model_id = trim($parts[0]);
-                $display_name = trim($parts[1]);
-
-                $all_models[$model_id] = array(
-                    'display_name' => $display_name,
-                    'is_excluded' => in_array($model_id, $excluded_models),
-                    'error_info' => isset($error_info[$model_id]) ? $error_info[$model_id] : null
-                );
+        $now    = time();
+        $paused = array();
+        foreach ($saved as $model_id => $until) {
+            if (is_string($model_id) && $this->sanitize_model_id($model_id) !== '' && (int) $until > $now) {
+                $paused[$model_id] = (int) $until;
             }
         }
-
-        return $all_models;
+        return $paused;
     }
 
-    public function get_model_display_name($model_id) {
-        if (empty($model_id)) {
-            $model_id = $this->get_default_model();
+    /**
+     * モデルの使用を 1 時間見合わせる。時間がたてば、自動でもう一度試す。
+     */
+    public function pause_model($model_id) {
+        $model_id = $this->sanitize_model_id($model_id);
+        if ($model_id === '') {
+            return;
         }
 
-        $display_names = array(
-            'gpt-4.1-nano' => 'GPT-4.1 Nano',
-            'gpt-4.1-mini' => 'GPT-4.1 Mini',
-            'gpt-4.1' => 'GPT-4.1'
-        );
-        
-        return isset($display_names[$model_id]) ? $display_names[$model_id] : ucfirst($model_id);
+        $paused            = $this->get_paused_models();
+        $paused[$model_id] = time() + self::PAUSE_SECONDS;
+        set_transient(self::PAUSED_TRANSIENT, $paused, self::PAUSE_SECONDS);
     }
 
-    public function extract_short_model_name($display_name) {
-        $name = $display_name;
+    /**
+     * 使えることが分かったモデルを、見合わせから外す。
+     */
+    public function resume_model($model_id) {
+        $paused = $this->get_paused_models();
+        if (!isset($paused[$model_id])) {
+            return;
+        }
 
-        $name = preg_replace('/[\x{1F300}-\x{1F9FF}]/u', '', $name);
-        $name = preg_replace('/[\x{1F600}-\x{1F64F}]/u', '', $name);
-        $name = preg_replace('/[\x{1F680}-\x{1F6FF}]/u', '', $name);
-        $name = preg_replace('/[\x{2600}-\x{26FF}]/u', '', $name);
-        $name = preg_replace('/[\x{2700}-\x{27BF}]/u', '', $name);
+        unset($paused[$model_id]);
+        if (!$paused) {
+            delete_transient(self::PAUSED_TRANSIENT);
+            return;
+        }
+        set_transient(self::PAUSED_TRANSIENT, $paused, max(1, max($paused) - time()));
+    }
 
-        $name = preg_replace('/\s*\([^)]*\).*$/', '', $name);
-        $name = preg_replace('/^[^\w\s]+\s*/', '', $name);
+    /**
+     * 見合わせをやめて、次の生成から設定のモデルをもう一度試す。
+     */
+    public function resume_all_models() {
+        delete_transient(self::PAUSED_TRANSIENT);
+    }
 
-        return trim($name);
+    /**
+     * 生成で試すモデルの順番。設定のモデルが先頭で、あとは一覧の上から。
+     * 見合わせ中のモデルは外す（すべて見合わせ中のときは、外さずに全部を試す）。
+     *
+     * @return string[]
+     */
+    public function get_candidates($preferred = null) {
+        if ($preferred === null) {
+            $preferred = $this->resolve_model();
+        }
+
+        $order  = array_values(array_unique(array_merge(array($preferred), array_keys($this->get_models()))));
+        $active = array_values(array_diff($order, array_keys($this->get_paused_models())));
+
+        return $active ? $active : $order;
     }
 }

@@ -1,263 +1,285 @@
+/**
+ * 編集画面のパネル: ディスクリプションの生成・手直し・コピー。
+ */
 (function ($) {
     'use strict';
 
-    function formatErrorMessage(errorMsg) {
-        if (!errorMsg) {
-            errorMsg = '不明なエラーが発生しました';
+    $(function () {
+        var cfg = window.kashiwazakiSeoDescription;
+        var $box = $('#ksad-box');
+
+        if (!cfg || !$box.length) {
+            return;
         }
 
-        errorMsg = $('<div>').text(errorMsg).html();
+        var $text = $('#ksad-text');
+        var $count = $('#ksad-count');
+        var $generate = $('#ksad-generate');
+        var $copy = $('#ksad-copy');
+        var $status = $('#ksad-status');
+        var $logBody = $('#ksad-log-body');
 
-        errorMsg = errorMsg.replace(/(https?:\/\/[^\s\)]+)/g, function (match) {
-            var displayUrl = match.length > 50 ? match.substring(0, 47) + '...' : match;
-            return '<a href="' + match + '" target="_blank" style="color: #0073aa; text-decoration: underline;">' + displayUrl + '</a>';
-        });
+        var canGenerate = !$generate.prop('disabled');
+        var busy = false;
+        var savedText = $text.val();
+        var logLines = [];
 
-        var lines = errorMsg.split('\n');
-        var formattedLines = [];
+        /**
+         * 経過時間を測るための時刻（ミリ秒）。
+         * パソコンの時計が途中で合わせ直されても戻らない時計を使う。
+         */
+        function tick() {
+            return (window.performance && typeof window.performance.now === 'function') ? window.performance.now() : Date.now();
+        }
 
-        lines.forEach(function (line) {
-            if (line.length > 80) {
-                var words = line.split(' ');
-                var currentLine = '';
+        /**
+         * ログに付ける時刻（24 時間の HH:MM:SS。ブラウザの言語設定で形が変わらないようにする）。
+         */
+        function clock() {
+            var d = new Date();
+            var two = function (n) { return (n < 10 ? '0' : '') + n; };
+            return two(d.getHours()) + ':' + two(d.getMinutes()) + ':' + two(d.getSeconds());
+        }
 
-                words.forEach(function (word) {
-                    if ((currentLine + word).length > 80 && currentLine.length > 0) {
-                        formattedLines.push(currentLine.trim());
-                        currentLine = word + ' ';
-                    } else {
-                        currentLine += word + ' ';
+        function log(message) {
+            var line = '[' + clock() + '] ' + message;
+            logLines.push(line);
+            $('<div>').text(line).appendTo($logBody);
+            if ($logBody.length) {
+                $logBody.scrollTop($logBody[0].scrollHeight);
+            }
+        }
+
+        function countChars(value) {
+            return Array.from(String(value)).length;
+        }
+
+        function updateCount() {
+            var value = $text.val();
+            $count.text(countChars(value));
+            $copy.prop('disabled', $.trim(value) === '');
+        }
+
+        function setStatus(message, type, linkUrl, linkText, note) {
+            $status.removeClass('is-error is-success is-busy').empty();
+
+            if (!message) {
+                return;
+            }
+            if (type) {
+                $status.addClass('is-' + type);
+            }
+            if (type === 'busy') {
+                $('<span class="spinner is-active ksad-spinner"></span>').appendTo($status);
+            }
+            $('<span></span>').text(message).appendTo($status);
+
+            if (note) {
+                $('<span class="ksad-warning"></span>').text(note).appendTo($status);
+            }
+            if (linkUrl) {
+                $status.append(' ');
+                $('<a></a>').attr('href', linkUrl).text(linkText).appendTo($status);
+            }
+        }
+
+        function showError(message, code) {
+            var needsSettings = $.inArray(code, ['no_api_key', 'invalid_api_key', 'model_not_found']) !== -1;
+            if (needsSettings && cfg.settingsUrl) {
+                setStatus(message, 'error', cfg.settingsUrl, '設定画面を開く');
+            } else {
+                setStatus(message, 'error');
+            }
+        }
+
+        /**
+         * 編集中の（まだ保存していない）タイトルと本文を集める。
+         * 取れなかった項目は送らず、サーバー側で保存済みの内容を使う。
+         */
+        function getEditorData() {
+            var data = {};
+
+            try {
+                if (document.body.classList.contains('block-editor-page') && window.wp && wp.data && wp.data.select) {
+                    var editor = wp.data.select('core/editor');
+                    if (editor && typeof editor.getEditedPostContent === 'function') {
+                        var content = editor.getEditedPostContent();
+                        if (typeof content === 'string') {
+                            data.content = content;
+                            data.title = String(editor.getEditedPostAttribute('title') || '');
+                            data.excerpt = String(editor.getEditedPostAttribute('excerpt') || '');
+                        }
                     }
-                });
-
-                if (currentLine.trim()) {
-                    formattedLines.push(currentLine.trim());
                 }
-            } else {
-                formattedLines.push(line);
+            } catch (error) {
+                data = {};
+                log('編集中の内容を読み取れなかったため、保存済みの内容をもとにします。');
             }
-        });
 
-        var finalMessage = formattedLines.join('<br>');
+            if (typeof data.content !== 'string') {
+                var $title = $('#title');
+                var $content = $('#content');
+                var $excerpt = $('#excerpt');
 
-        var errorType = 'エラー';
-        var iconStyle = '❌';
-        var bgColor = '#ffe6e6';
-        var borderColor = '#ff9999';
-        var textColor = '#d32f2f';
+                if ($title.length) {
+                    data.title = $title.val();
+                }
+                if ($content.length) {
+                    var mce = (window.tinymce && typeof window.tinymce.get === 'function') ? window.tinymce.get('content') : null;
+                    data.content = (mce && !mce.isHidden()) ? mce.getContent() : $content.val();
+                }
+                if ($excerpt.length) {
+                    data.excerpt = $excerpt.val();
+                }
+            }
 
-        if (finalMessage.includes('タイムアウト')) {
-            errorType = 'タイムアウト';
-            iconStyle = '⏰';
-            bgColor = '#fff3e0';
-            borderColor = '#ffcc02';
-            textColor = '#f57c00';
-        } else if (finalMessage.includes('ネットワーク')) {
-            errorType = 'ネットワークエラー';
-            iconStyle = '🌐';
-            bgColor = '#e3f2fd';
-            borderColor = '#2196f3';
-            textColor = '#1976d2';
-        } else if (finalMessage.includes('API')) {
-            errorType = 'API エラー';
-            iconStyle = '🔑';
+            if (typeof data.content === 'string') {
+                data.content = data.content.slice(0, 200000);
+            }
+
+            return data;
         }
 
-        return '<div style="background: ' + bgColor + '; border: 1px solid ' + borderColor + '; border-radius: 5px; padding: 15px; margin: 10px 0;">' +
-            '<div style="display: flex; align-items: center; margin-bottom: 8px;">' +
-            '<span style="font-size: 18px; margin-right: 8px;">' + iconStyle + '</span>' +
-            '<strong style="color: ' + textColor + '; font-size: 14px;">' + errorType + '</strong>' +
-            '</div>' +
-            '<div style="color: ' + textColor + '; font-size: 13px; line-height: 1.5; word-wrap: break-word; overflow-wrap: break-word;">' +
-            finalMessage +
-            '</div>' +
-            '<div style="margin-top: 10px; padding: 8px; background: rgba(255,255,255,0.7); border-radius: 3px; font-size: 11px; color: #666;">' +
-            '<strong>💡 対処法:</strong> ' +
-            '<span>設定画面でモデルやAPIキーを確認してください。問題が続く場合は、除外されたモデルを復活させるか、別のモデルを選択してください。</span>' +
-            '</div>' +
-            '</div>';
-    }
-
-    $(document).ready(function () {
-        var debugLogVisible = false;
-
-        function addDebugLog(message) {
-            var timestamp = new Date().toLocaleTimeString();
-            var logEntry = '[' + timestamp + '] ' + message;
-
-            var $debugContent = $('#debug-content');
-            if ($debugContent.length > 0) {
-                var $logDiv = $('<div>').text(logEntry);
-                $debugContent.append($logDiv);
-                $debugContent.scrollTop($debugContent[0].scrollHeight);
-            }
-        }
-
-        $('#toggle-debug').on('click', function () {
-            debugLogVisible = !debugLogVisible;
-            $('#debug-log').toggle(debugLogVisible);
-            $(this).text(debugLogVisible ? '🔧 デバッグログを非表示' : '🔧 デバッグログを表示');
-        });
-
-        $('#copy-all-logs').on('click', function () {
-            var allLogs = $('#debug-content').text();
-            if (navigator.clipboard && window.isSecureContext) {
-                navigator.clipboard.writeText(allLogs).then(function () {
-                    var originalText = $('#copy-all-logs').text();
-                    $('#copy-all-logs').text('✅ コピー完了');
-                    setTimeout(function () {
-                        $('#copy-all-logs').text(originalText);
-                    }, 2000);
-                });
-            } else {
-                var textArea = document.createElement('textarea');
-                textArea.value = allLogs;
-                document.body.appendChild(textArea);
-                textArea.select();
-                document.execCommand('copy');
-                document.body.removeChild(textArea);
-
-                var originalText = $('#copy-all-logs').text();
-                $('#copy-all-logs').text('✅ コピー完了');
-                setTimeout(function () {
-                    $('#copy-all-logs').text(originalText);
-                }, 2000);
-            }
-        });
-
-        $('#generate-description-btn').on('click', function () {
-            var $button = $(this);
-            var $loading = $('#description-loading');
-            var $result = $('#description-result');
-            var postId = $('#post_ID').val();
-
-            if (!postId) {
+        function generate() {
+            if (busy || !canGenerate) {
                 return;
             }
 
-            addDebugLog('✨ Description生成を開始: 投稿ID=' + postId);
+            if ($.trim($text.val()) !== '' &&
+                !window.confirm('いまのディスクリプションを、新しく生成した文章に置き換えます。よろしいですか？')) {
+                return;
+            }
 
-            $button.prop('disabled', true);
-            $loading.show();
-            $result.empty();
+            var started = tick();
+            var payload = $.extend({
+                action: 'kashiwazaki_seo_description_generate',
+                nonce: cfg.nonce,
+                post_id: $box.data('postId')
+            }, getEditorData());
+
+            busy = true;
+            $generate.prop('disabled', true);
+            setStatus('AI が文章を作っています…', 'busy');
+            log('生成を始めました（投稿 ID: ' + payload.post_id + '）。');
 
             $.ajax({
-                url: kashiwazaki_description_ajax.ajax_url,
+                url: cfg.ajaxUrl,
                 type: 'POST',
-                data: {
-                    action: 'generate_description',
-                    post_id: postId,
-                    nonce: kashiwazaki_description_ajax.nonce
-                },
-                timeout: 30000,
-                success: function (response) {
-                    addDebugLog('✅ AJAX成功: ' + JSON.stringify(response));
+                dataType: 'json',
+                timeout: cfg.timeout,
+                data: payload
+            }).done(function (response) {
+                var seconds = (Math.max(0, tick() - started) / 1000).toFixed(1);
+                var data = (response && response.data) ? response.data : {};
 
-                    if (response.success) {
-                        var description = '';
-                        var usedModel = '';
-                        var switchedModel = false;
-
-                        if (typeof response.data === 'object') {
-                            description = response.data.description || response.data;
-                            usedModel = response.data.used_model || '';
-                            switchedModel = response.data.switched_model || false;
-                        } else {
-                            description = response.data;
-                        }
-
-                        addDebugLog('📝 生成されたdescription: ' + description);
-                        addDebugLog('🤖 使用モデル: ' + usedModel);
-
-                        var characterCount = description.length;
-                        var displayHtml = '<div class="description-display">' +
-                            '<div class="description-text" style="padding: 8px; border: 1px solid #ddd; border-radius: 4px; background: #f9f9f9; font-size: 13px; line-height: 1.4;">' +
-                            escapeHtml(description) +
-                            '</div>' +
-                            '<div style="margin-top: 8px; font-size: 11px; color: #666;">' +
-                            '文字数: <span id="description-char-count">' + characterCount + '</span>文字' +
-                            '</div>' +
-                            '</div>' +
-                            '<div style="margin-top: 10px;">' +
-                            '<button type="button" id="copy-description-btn" style="padding: 4px 12px; background: #28a745; color: white; border: none; border-radius: 3px; cursor: pointer; font-size: 12px;">📋 descriptionをコピー</button>' +
-                            '</div>';
-
-                        if (usedModel) {
-                            var modelColor = switchedModel ? '#f57c00' : '#2e7d32';
-                            var modelIcon = switchedModel ? '⚠️' : '🤖';
-                            displayHtml += '<div style="margin-top: 8px; padding: 6px 8px; background: #f0f0f0; border-radius: 3px; font-size: 11px; color: ' + modelColor + ';">' +
-                                modelIcon + ' 使用モデル: <strong>' + escapeHtml(usedModel) + '</strong>' +
-                                '</div>';
-                        }
-
-                        if (response.data.message) {
-                            displayHtml += '<div style="margin-top: 8px; padding: 8px; background: #fff3e0; border: 1px solid #ff9800; border-radius: 3px; font-size: 12px; color: #ef6c00;">' +
-                                escapeHtml(response.data.message) +
-                                '</div>';
-                        }
-
-                        $result.html(displayHtml);
-                        $('#description-textarea').val(description);
-
-                        addDebugLog('✅ Description表示完了');
-
+                if (response && response.success && typeof data.description === 'string') {
+                    $text.val(data.description);
+                    savedText = data.description;
+                    updateCount();
+                    if (data.notice) {
+                        // 設定とは別のモデルで生成したときは、そのことを知らせる
+                        setStatus('生成して保存しました。', 'success', cfg.settingsUrl, '設定画面を開く', data.notice);
+                        log(data.notice);
                     } else {
-                        var errorMessage = response.data || 'エラーが発生しました';
-                        addDebugLog('❌ AJAX処理エラー: ' + errorMessage);
-                        $result.html(formatErrorMessage(errorMessage));
+                        setStatus('生成して保存しました。', 'success');
                     }
-                },
-                error: function (xhr, status, error) {
-                    var errorMessage = 'AJAX通信エラー: ' + status + ' - ' + error;
-                    addDebugLog('❌ ' + errorMessage);
-                    $result.html(formatErrorMessage(errorMessage));
-                },
-                complete: function () {
-                    $button.prop('disabled', false);
-                    $loading.hide();
-                    addDebugLog('🏁 Description生成処理完了');
+
+                    var usage = (data.usage && data.usage.total_tokens) ? '・' + data.usage.total_tokens + ' トークン' : '';
+                    log('生成して保存しました（' + seconds + ' 秒・' + data.length + ' 文字・モデル: ' + data.model + usage + '）。');
+                    return;
+                }
+
+                var message = data.message || '生成に失敗しました。もう一度お試しください。';
+                showError(message, data.code);
+                log('失敗しました（' + seconds + ' 秒）: ' + message);
+            }).fail(function (xhr, textStatus) {
+                var message;
+
+                if (textStatus === 'timeout') {
+                    message = '時間内に応答がありませんでした。少し待ってから、もう一度お試しください。';
+                } else if (xhr && xhr.status === 403) {
+                    message = 'ページを開いてから時間がたったため、確認に失敗しました。ページを再読み込みしてから、もう一度お試しください。';
+                } else {
+                    message = '通信に失敗しました（' + ((xhr && xhr.status) ? 'HTTP ' + xhr.status : textStatus) + '）。もう一度お試しください。';
+                }
+
+                showError(message);
+                log('失敗しました: ' + message);
+            }).always(function () {
+                busy = false;
+                $generate.prop('disabled', false);
+            });
+        }
+
+        function copyToClipboard(text, done) {
+            function fallback() {
+                var $temp = $('<textarea></textarea>')
+                    .val(text)
+                    .attr('readonly', 'readonly')
+                    .css({ position: 'fixed', top: 0, left: 0, opacity: 0 })
+                    .appendTo(document.body);
+                var copied = false;
+
+                $temp[0].select();
+                try {
+                    copied = document.execCommand('copy');
+                } catch (error) {
+                    copied = false;
+                }
+                $temp.remove();
+                done(copied);
+            }
+
+            if (navigator.clipboard && window.isSecureContext) {
+                navigator.clipboard.writeText(text).then(function () {
+                    done(true);
+                }, fallback);
+            } else {
+                fallback();
+            }
+        }
+
+        $generate.on('click', generate);
+
+        $copy.on('click', function () {
+            var value = $.trim($text.val());
+            if (value === '') {
+                return;
+            }
+            copyToClipboard(value, function (copied) {
+                if (copied) {
+                    setStatus('コピーしました。', 'success');
+                } else {
+                    setStatus('コピーできませんでした。文章を選んで、手でコピーしてください。', 'error');
                 }
             });
         });
 
-        $(document).on('click', '#copy-description-btn', function () {
-            var description = $('#description-textarea').val();
-            if (description) {
-                if (navigator.clipboard && window.isSecureContext) {
-                    navigator.clipboard.writeText(description).then(function () {
-                        var $button = $('#copy-description-btn');
-                        var originalText = $button.text();
-                        $button.text('✅ コピー完了');
-                        setTimeout(function () {
-                            $button.text(originalText);
-                        }, 2000);
-                        addDebugLog('📋 Descriptionをクリップボードにコピーしました');
-                    });
-                } else {
-                    var textArea = document.createElement('textarea');
-                    textArea.value = description;
-                    document.body.appendChild(textArea);
-                    textArea.select();
-                    document.execCommand('copy');
-                    document.body.removeChild(textArea);
-
-                    var $button = $('#copy-description-btn');
-                    var originalText = $button.text();
-                    $button.text('✅ コピー完了');
-                    setTimeout(function () {
-                        $button.text(originalText);
-                    }, 2000);
-                    addDebugLog('📋 Descriptionをクリップボードにコピーしました（フォールバック方式）');
-                }
+        $text.on('input', function () {
+            updateCount();
+            if (busy) {
+                return;
+            }
+            if ($text.val() !== savedText) {
+                setStatus('手で直した内容は、投稿を保存すると反映されます。');
+            } else {
+                setStatus('');
             }
         });
 
-        function escapeHtml(text) {
-            var div = document.createElement('div');
-            div.textContent = text;
-            return div.innerHTML;
-        }
+        $('#ksad-log-copy').on('click', function () {
+            var $button = $(this);
+            if (!logLines.length) {
+                return;
+            }
+            copyToClipboard(logLines.join('\n'), function (copied) {
+                $button.text(copied ? 'コピーしました' : 'コピーできませんでした');
+                window.setTimeout(function () {
+                    $button.text('ログをコピー');
+                }, 2000);
+            });
+        });
 
-        addDebugLog('🚀 Kashiwazaki SEO Description JavaScript初期化完了');
+        updateCount();
     });
 })(jQuery);

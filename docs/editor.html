@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>編集画面での生成 - Auto Description マニュアル</title>
+    <link rel="stylesheet" href="css/style.css?v=1">
+</head>
+<body>
+    <button class="hamburger-btn" aria-label="メニューを開く">&#9776;</button>
+    <nav class="sidebar">
+        <div class="sidebar-header">
+            <h2 style="color:#fff;">Auto Description</h2>
+            <span class="version">v1.0.2</span>
+            <img src="images/main-visual.png" alt="" style="width:100%;border-radius:4px;margin-top:8px;">
+        </div>
+        <ul>
+            <li><a href="index.html">概要</a></li>
+            <li><a href="setup.html">インストール・初期設定</a></li>
+            <li><a href="settings.html">設定画面</a></li>
+            <li><a href="editor.html">編集画面での生成</a></li>
+            <li><a href="bulk-generation.html">一括ディスクリプション生成</a></li>
+            <li><a href="troubleshooting.html">トラブルシューティング</a></li>
+        </ul>
+    </nav>
+    <main class="content">
+        <h1>編集画面での生成</h1>
+
+        <p class="lead">記事の編集画面のパネルで、その記事のディスクリプションを 1 件ずつ作ります。</p>
+
+        <h2>パネルの場所</h2>
+        <p>設定で選んだ投稿タイプ（はじめは投稿と固定ページ）の編集画面に、「Kashiwazaki SEO Auto Description」というパネルが表示されます。</p>
+        <table>
+            <thead>
+                <tr>
+                    <th style="width:30%;">編集画面</th>
+                    <th>パネルの場所</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>ブロックエディター</td>
+                    <td>画面の右側のサイドバーで、「投稿」（固定ページでは「固定ページ」）のタブを選ぶと、下のほうにあります</td>
+                </tr>
+                <tr>
+                    <td>クラシックエディター</td>
+                    <td>画面の右側の列にあります</td>
+                </tr>
+            </tbody>
+        </table>
+        <figure class="screenshot">
+            <img src="images/screenshots/03-meta-box.png" alt="ブロックエディターの編集画面。右側のサイドバーの下に「Kashiwazaki SEO Auto Description」のパネルがあり、生成した文章が入っている" class="lightbox-trigger">
+            <figcaption>ブロックエディターでの表示。右側のサイドバーの下に、パネルがあります</figcaption>
+        </figure>
+
+        <p>パネルが見つからないときは、<a href="troubleshooting.html#no-panel">トラブルシューティング</a>をご覧ください。</p>
+
+        <h2>パネルの見方</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th style="width:34%;">部分</th>
+                    <th>説明</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>「ディスクリプション」の欄</td>
+                    <td>生成した文章が入ります。手で直すこともできます。欄の高さは、文章の長さに合わせて変わります</td>
+                </tr>
+                <tr>
+                    <td>文字数の表示</td>
+                    <td>いまの文章の文字数と、生成の上限（設定画面の「文字数」）です。管理者には「変更」のリンクが表示され、押すと設定画面が開きます</td>
+                </tr>
+                <tr>
+                    <td>「ディスクリプションを生成」</td>
+                    <td>編集中の本文をもとに、AI が文章を作って保存します</td>
+                </tr>
+                <tr>
+                    <td>「コピー」</td>
+                    <td>欄の文章をコピーします。欄が空のときは押せません</td>
+                </tr>
+                <tr>
+                    <td>状態の表示</td>
+                    <td>「AI が文章を作っています…」「生成して保存しました。」など、いまの状態や、失敗したときの理由が表示されます</td>
+                </tr>
+                <tr>
+                    <td>「動作ログ」</td>
+                    <td>押すと開きます。生成にかかった時間・文字数・使ったモデルなどの記録が見られます</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h2>生成する</h2>
+        <div class="step">
+            <span class="step-number">1</span>
+            <div class="step-content">
+                <p>記事のタイトルと本文を書きます。保存していなくても、編集中の内容がもとになります。</p>
+            </div>
+        </div>
+        <div class="step">
+            <span class="step-number">2</span>
+            <div class="step-content">
+                <p>パネルの「ディスクリプションを生成」を押します。</p>
+            </div>
+        </div>
+        <div class="step">
+            <span class="step-number">3</span>
+            <div class="step-content">
+                <p>「AI が文章を作っています…」と表示されます。数秒で欄に文章が入り、「生成して保存しました。」と表示されれば完了です。</p>
+            </div>
+        </div>
+        <figure class="screenshot">
+            <img src="images/screenshots/17-meta-box-detail.png" alt="生成したあとのパネル。欄に文章が入り、緑の文字で「生成して保存しました。」と表示されている。動作ログには、かかった時間・文字数・モデル・トークン数が記録されている" class="lightbox-trigger">
+            <figcaption>生成したあとのパネル（「動作ログ」を開いた状態）</figcaption>
+        </figure>
+        <div class="callout callout-note">
+            <p class="callout-title">生成した文章は、その場で保存されます</p>
+            <p>生成した文章は、その場で記事に保存されます。記事の「更新」や「公開」を押さなくても、保存されています。</p>
+        </div>
+        <div class="callout callout-warning">
+            <p class="callout-title">すでに文章があるとき</p>
+            <p>欄に文章があるときに「ディスクリプションを生成」を押すと、「いまのディスクリプションを、新しく生成した文章に置き換えます。よろしいですか？」と確認が出ます。「OK」を押すと、前の文章は新しい文章に置き換わり、元には戻せません。残したい文章は、先にコピーしておいてください。</p>
+        </div>
+
+        <h3>何をもとに文章を作るか</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th style="width:34%;">記事の状態</th>
+                    <th>もとにする内容</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>タイトルと本文がある</td>
+                    <td>タイトルと本文（保存前の、編集中の内容）。本文が長いときは、先頭からおよそ 3,000 文字までをもとにします</td>
+                </tr>
+                <tr>
+                    <td>本文が空で、抜粋がある</td>
+                    <td>タイトルと抜粋</td>
+                </tr>
+                <tr>
+                    <td>本文も抜粋もない</td>
+                    <td>生成できません。「本文がありません。本文を入力してから生成してください。」と表示されます</td>
+                </tr>
+                <tr>
+                    <td>メディア（画像など）</td>
+                    <td>タイトル、ファイル名と種類、代替テキスト、キャプション、説明</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <p>AI は毎回新しく文章を作るので、同じ記事でも、生成するたびに文章は変わります。</p>
+
+        <h2>手で直す</h2>
+        <p>欄の文章は、手で直せます。直すと「手で直した内容は、投稿を保存すると反映されます。」と表示されます。記事の「更新」（または「公開」「下書き保存」）を押すと、直した文章が保存されます。</p>
+        <p>欄を空にして記事を保存すると、その記事のディスクリプションは、未生成の状態に戻ります。</p>
+
+        <h2 id="copy">コピーして使う</h2>
+        <p>「コピー」を押すと、「コピーしました。」と表示され、欄の文章がコピーされます。SEO プラグインの説明文の欄や、抜粋の欄などに貼り付けて使います。</p>
+        <p>「コピーできませんでした。文章を選んで、手でコピーしてください。」と表示されたときは、欄の文章を選んで、手でコピーしてください。</p>
+        <div class="callout callout-tip">
+            <p class="callout-title">たくさんの記事の抜粋に入れたいとき</p>
+            <p>1 件ずつ貼り付ける代わりに、一括画面の<a href="bulk-generation.html#excerpt">「ディスクリプションを抜粋に登録」</a>で、まとめて抜粋に書き込めます。</p>
+        </div>
+
+        <h2>メディアの編集画面</h2>
+        <p>設定画面の「編集画面に表示する投稿タイプ」で「メディア」にチェックを入れると、メディアの編集画面にもパネルが表示されます。画像のタイトルや代替テキストなどをもとに、文章を作ります。</p>
+        <p>作った文章は、そのメディアに保存されます。「コピー」して、説明やキャプションの欄などに貼り付けて使えます。</p>
+
+        <h2>動作ログの見方</h2>
+        <p>「動作ログ」を押すと、このページを開いてからの記録が表示されます。「ログをコピー」で、記録をコピーできます。ページを読み込み直すと、記録は消えます。</p>
+        <table>
+            <thead>
+                <tr>
+                    <th style="width:56%;">記録の例</th>
+                    <th>意味</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>生成を始めました（投稿 ID: 36004）。</td>
+                    <td>生成を始めた時刻と、記事の ID</td>
+                </tr>
+                <tr>
+                    <td>生成して保存しました（2.1 秒・127 文字・モデル: gpt-6-luna・720 トークン）。</td>
+                    <td>かかった時間、できた文章の文字数、実際に使われたモデル、OpenAI の利用量（トークン数。利用料金のもとになります）</td>
+                </tr>
+                <tr>
+                    <td>失敗しました（1.2 秒）: …</td>
+                    <td>失敗したときの、かかった時間と理由</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h2>うまくいかないとき</h2>
+        <p>失敗したときは、パネルに赤い文字で理由が表示されます。管理者には、「設定画面を開く」のリンクも表示されます。</p>
+        <figure class="screenshot">
+            <img src="images/screenshots/19-meta-box-error.png" alt="失敗したときのパネル。赤い文字で「OpenAI の API キーが正しくありません。設定画面で API キーを確かめてください。」と表示されている" class="lightbox-trigger">
+            <figcaption>失敗したときの表示（API キーが正しくないときの例）</figcaption>
+        </figure>
+
+        <p>表示された文ごとの対処は、<a href="troubleshooting.html#messages">トラブルシューティング</a>にまとめています。</p>
+
+        <h2>このパネルに出る表示</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th style="width:56%;">表示される文</th>
+                    <th>意味</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>AI が文章を作っています…</td>
+                    <td>生成の途中です。そのままお待ちください</td>
+                </tr>
+                <tr>
+                    <td>生成して保存しました。</td>
+                    <td>文章ができて、記事に保存されました</td>
+                </tr>
+                <tr>
+                    <td>設定のモデル「…」が使えないため、「…」で生成しました。</td>
+                    <td>設定のモデルが使えなかったので、ほかのモデルで生成しました（<a href="settings.html#fallback">自動切り替え</a>）</td>
+                </tr>
+                <tr>
+                    <td>手で直した内容は、投稿を保存すると反映されます。</td>
+                    <td>欄を手で直しました。記事を保存すると、直した文章が保存されます</td>
+                </tr>
+                <tr>
+                    <td>コピーしました。</td>
+                    <td>欄の文章をコピーしました</td>
+                </tr>
+                <tr>
+                    <td>編集中の内容を読み取れなかったため、保存済みの内容をもとにします。</td>
+                    <td>編集中の内容を取り出せなかったので、保存してある本文をもとに生成します</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <nav class="page-nav">
+            <a href="settings.html" class="prev">&laquo; 設定画面</a>
+            <a href="bulk-generation.html" class="next">一括ディスクリプション生成 &raquo;</a>
+        </nav>
+
+        <footer class="manual-footer">
+            <p>作者: <a href="https://www.tsuyoshikashiwazaki.jp/profile/" target="_blank" rel="noopener">柏崎剛（Tsuyoshi Kashiwazaki）</a></p>
+            <p>プラグイン: Kashiwazaki SEO Auto Description v1.0.2</p>
+        </footer>
+    </main>
+    <div class="lightbox"></div>
+    <script src="js/manual.js?v=1"></script>
+</body>
+</html>

@@ -11,12 +11,14 @@
     <nav class="sidebar">
         <div class="sidebar-header">
             <h2 style="color:#fff;">Auto Description</h2>
-            <span class="version">v1.0.1</span>
+            <span class="version">v1.0.2</span>
             <img src="images/main-visual.png" alt="" style="width:100%;border-radius:4px;margin-top:8px;">
         </div>
         <ul>
             <li><a href="index.html">概要</a></li>
             <li><a href="setup.html">インストール・初期設定</a></li>
+            <li><a href="settings.html">設定画面</a></li>
+            <li><a href="editor.html">編集画面での生成</a></li>
             <li><a href="bulk-generation.html">一括ディスクリプション生成</a></li>
             <li><a href="troubleshooting.html">トラブルシューティング</a></li>
         </ul>
@@ -25,74 +27,128 @@
         <h1>Kashiwazaki SEO Auto Description マニュアル</h1>
         <img src="images/main-visual.png" alt="Auto Description メインビジュアル" style="width:100%; border-radius:8px; margin-bottom:24px;">
 
-        <p class="lead">OpenAI GPTを活用して、投稿・固定ページ・カスタム投稿タイプ・メディアからSEO最適化されたメタディスクリプションを自動生成するWordPressプラグインです。</p>
+        <p class="lead">記事の本文をもとに、AI（OpenAI）がディスクリプション（ページの説明文）を作って、記事ごとに保存する WordPress プラグインです。</p>
 
-        <p>Kashiwazaki SEO Auto Descriptionは、SEOにおいて重要なメタディスクリプションの作成をAIで効率化するために開発されました。記事本文をOpenAI GPTモデルに送信し、内容に基づいた要約文を自動生成します。生成されたディスクリプションは投稿のメタデータとして保存され、投稿の抜粋フィールドへの一括コピーにも対応しています。一件ずつの個別生成と、数百件を一括処理するバルク生成の両方に対応しており、大規模サイトでもメタディスクリプションの整備を効率的に行えます。</p>
+        <p>編集画面で 1 件ずつ作ることも、公開済みの記事をまとめて作ることもできます。作った文章は記事ごとに保存され、抜粋にまとめて登録したり、コピーして好きな欄に貼り付けたりして使います。</p>
+
+        <div class="callout callout-note">
+            <p class="callout-title">最初に知っておくこと</p>
+            <p>このプラグイン自体は、ページに説明文（meta description）を出力しません。作った文章をページの説明文として使うには、<a href="bulk-generation.html#excerpt">抜粋に登録</a>して、抜粋を説明文として出力するテーマや SEO プラグインと組み合わせるか、<a href="editor.html#copy">コピー</a>して SEO プラグインなどの欄に貼り付けます。</p>
+        </div>
 
         <div class="feature-cards">
             <div class="feature-card">
-                <h3>AI自動生成</h3>
-                <p>OpenAI GPTモデルでSEO最適化されたメタディスクリプションをワンクリック生成</p>
+                <h3>1 件ずつ生成</h3>
+                <p>記事の編集画面のパネルでボタンを押すと、編集中の本文をもとに文章を作ります。</p>
             </div>
             <div class="feature-card">
-                <h3>一括処理</h3>
-                <p>数百件の投稿を一括でAI処理。フィルター・ソート・プログレスバー付き</p>
+                <h3>まとめて生成</h3>
+                <p>公開済みの記事を一覧で選んで、まとめて生成します。まだ作っていない記事だけを選ぶこともできます。</p>
             </div>
             <div class="feature-card">
-                <h3>抜粋登録</h3>
-                <p>生成したディスクリプションを投稿の抜粋フィールドに一括コピー</p>
+                <h3>抜粋に登録</h3>
+                <p>保存したディスクリプションを、記事の抜粋にまとめて書き込みます。</p>
             </div>
         </div>
 
-        <h2>SEO / GEO における強み</h2>
+        <h2>ディスクリプションとは</h2>
+        <p>ディスクリプション（meta description）は、ページの内容を短くまとめた説明文です。検索結果で、ページ名の下に表示されることがあります（検索エンジンが別の文章を選ぶこともあります）。</p>
+        <p>記事が多いサイトでは、説明文が空のままのページや、同じ文章を使い回したページが残りがちです。このプラグインは、記事ごとの説明文の下書きを AI に作らせて、その手間を減らすためのものです。作られた文章は、そのまま使うことも、手で直してから使うこともできます。</p>
 
-        <p>メタディスクリプションはSEOの基本要素であり、検索結果でのクリック率に直接影響します。本プラグインはAIを活用してこの作業を効率化します。</p>
-
-        <h3>メタディスクリプションの品質向上</h3>
-        <p>OpenAI GPTモデルが記事本文を読み取り、内容に基づいた要約文を生成します。手動で作成する場合に起こりがちな「空欄のまま放置」や「定型文の使い回し」を防ぎ、各ページに固有のディスクリプションを効率的に用意できます。Googleは検索結果のスニペットにメタディスクリプションを使用することがあり、適切なディスクリプションがあるページはクリック率の向上が期待できます。</p>
-
-        <h3>大規模サイトのメタデータ整備</h3>
-        <p>数百件の投稿を一括でAI処理できるバルク生成機能により、既存コンテンツのメタディスクリプションを効率的に整備できます。投稿タイプ・生成状態でのフィルター機能を備えており、「ディスクリプション未設定の投稿」を一覧で確認して一括処理できます。メタディスクリプションが空のページを減らすことで、サイト全体のSEO基盤を底上げできます。</p>
-
-        <h3>GEO（生成エンジン最適化）への寄与</h3>
-        <p>AI検索（ChatGPT、Gemini、Perplexity等）がWebページを参照する際、メタディスクリプションはページの概要を素早く把握するための参考情報となります。各ページに記事内容を正確に反映したディスクリプションが設定されていることで、AIがそのページの主題を正しく理解し、関連する質問への回答ソースとして選択しやすくなる傾向があります。</p>
-
-        <h3>抜粋フィールドとの連携</h3>
-        <p>生成したディスクリプションをWordPressの抜粋（excerpt）フィールドに一括コピーする機能を備えています。多くのテーマやSEOプラグインは抜粋フィールドの値をメタディスクリプションとして出力するため、本プラグインで生成した内容を既存のSEOワークフローにそのまま組み込むことができます。</p>
-
-        <h2>全体ワークフロー</h2>
+        <h2>使い方の流れ</h2>
         <figure class="infographic">
-            <img src="images/infographics/overview-flow.png" alt="プラグインの全体ワークフロー">
-            <figcaption>プラグインの全体ワークフロー</figcaption>
+            <img src="images/infographics/overview-flow.png" alt="使い方の流れ。API キーを登録し、モデルと文字数を選び、ディスクリプションを生成すると、記事ごとに保存される。保存した文章は抜粋に登録するかコピーして使う" class="lightbox-trigger">
+            <figcaption>使い方の流れ</figcaption>
         </figure>
 
-        <h2>目次</h2>
+        <ol>
+            <li><strong>API キーを登録する</strong> … OpenAI の API キーを設定画面に登録します（<a href="setup.html">インストール・初期設定</a>）。</li>
+            <li><strong>モデルと文字数を選ぶ</strong> … はじめの設定のままでも使えます（<a href="settings.html">設定画面</a>）。</li>
+            <li><strong>ディスクリプションを生成する</strong> … 編集画面で 1 件ずつ（<a href="editor.html">編集画面での生成</a>）、または一覧でまとめて（<a href="bulk-generation.html">一括ディスクリプション生成</a>）。</li>
+            <li><strong>記事ごとに保存される</strong> … 生成した文章は、その場で記事ごとに保存されます。</li>
+            <li><strong>抜粋に登録する・コピーして使う</strong> … 保存した文章を、ページの説明文として使える場所に入れます。</li>
+        </ol>
+
+        <h2>画面の場所</h2>
+        <p>管理画面の左メニューの「Kashiwazaki SEO Auto Description」を開くと、2 つのタブがあります。このほかに、記事の編集画面にパネルが付きます。</p>
         <table>
             <thead>
                 <tr>
-                    <th style="width:35%;">ページ</th>
+                    <th style="width:30%;">場所</th>
+                    <th>できること</th>
+                    <th style="width:24%;">説明のページ</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>「設定」タブ</td>
+                    <td>API キーの登録、AI モデル・文字数の選択、パネルを表示する投稿タイプの選択など</td>
+                    <td><a href="settings.html">設定画面</a></td>
+                </tr>
+                <tr>
+                    <td>「一括ディスクリプション生成＆登録」タブ</td>
+                    <td>公開済みの記事をまとめて生成する。保存した文章を、抜粋にまとめて登録する</td>
+                    <td><a href="bulk-generation.html">一括ディスクリプション生成</a></td>
+                </tr>
+                <tr>
+                    <td>記事の編集画面のパネル</td>
+                    <td>編集中の記事のディスクリプションを 1 件生成する。手で直す。コピーする</td>
+                    <td><a href="editor.html">編集画面での生成</a></td>
+                </tr>
+            </tbody>
+        </table>
+        <figure class="screenshot">
+            <img src="images/screenshots/02-bulk-page.png" alt="「一括ディスクリプション生成＆登録」タブ。記事の一覧に、ディスクリプションと抜粋の状態が並んでいる" class="lightbox-trigger">
+            <figcaption>「一括ディスクリプション生成＆登録」タブ。記事ごとに、ディスクリプションと抜粋の状態が一覧で分かります</figcaption>
+        </figure>
+
+        <h2>できること</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th style="width:28%;">機能</th>
                     <th>内容</th>
                 </tr>
             </thead>
             <tbody>
                 <tr>
-                    <td><a href="index.html">概要</a></td>
-                    <td>プラグインの特徴・SEO/GEOの強み・動作要件を紹介</td>
+                    <td>AI モデルの選択</td>
+                    <td>「GPT-6 Luna（低コスト・おすすめ）」「GPT-6.1 Terra（より自然な文章）」「GPT-6.2 Sol（高性能）」から選ぶ。一覧にないモデルは、「その他」でモデル ID を入力して使う</td>
                 </tr>
                 <tr>
-                    <td><a href="setup.html">インストール・初期設定</a></td>
-                    <td>プラグインの導入手順・APIキー設定・モデル選択</td>
+                    <td>文字数の選択</td>
+                    <td>80・100・150・200・300・500 文字から選ぶ（はじめは 150 文字）。選んだ文字数を超えない範囲で、近い長さの文章を作る</td>
                 </tr>
                 <tr>
-                    <td><a href="bulk-generation.html">一括ディスクリプション生成</a></td>
-                    <td>複数投稿のディスクリプションを一括で生成する方法</td>
+                    <td>編集画面での生成</td>
+                    <td>投稿、固定ページ、メディア、公開されているカスタム投稿タイプの編集画面で、1 件ずつ生成する</td>
                 </tr>
                 <tr>
-                    <td><a href="troubleshooting.html">トラブルシューティング</a></td>
-                    <td>よくある問題と解決方法・動作要件・技術仕様</td>
+                    <td>一括生成</td>
+                    <td>公開済みの記事を、投稿タイプ・ディスクリプションの有無・抜粋の有無で絞り込み、選んだ記事をまとめて生成する</td>
+                </tr>
+                <tr>
+                    <td>抜粋への登録</td>
+                    <td>保存したディスクリプションを、抜粋にまとめて書き込む。記事の更新日は変えない（設定で変えられる）</td>
+                </tr>
+                <tr>
+                    <td>モデルの自動切り替え</td>
+                    <td>選んだモデルが OpenAI で使えないとき、一覧のほかのモデルで生成を続ける</td>
+                </tr>
+                <tr>
+                    <td>接続テスト</td>
+                    <td>API キーと、選んだモデルが使えるかを、保存する前に確かめる</td>
+                </tr>
+                <tr>
+                    <td>動作ログ</td>
+                    <td>編集画面のパネルで、生成にかかった時間・文字数・使ったモデルなどを確かめる</td>
                 </tr>
             </tbody>
         </table>
+
+        <h2>利用料金について</h2>
+        <p>文章の生成には、OpenAI の API を使います。生成 1 回ごとに、OpenAI の利用料金がかかります（料金は、登録した API キーを発行した OpenAI のアカウントに請求されます）。料金はモデルごとに違うので、OpenAI の料金表で確かめてください。</p>
+        <p>設定画面の「接続テスト」は、キーとモデルが使えるかを確かめるだけで、文章の生成は行いません。</p>
 
         <h2>動作要件</h2>
         <table>
@@ -105,15 +161,15 @@
             <tbody>
                 <tr>
                     <td>WordPress</td>
-                    <td>5.0以上</td>
+                    <td>5.0 以上</td>
                 </tr>
                 <tr>
                     <td>PHP</td>
-                    <td>7.4以上</td>
+                    <td>7.4 以上</td>
                 </tr>
                 <tr>
-                    <td>OpenAI APIキー</td>
-                    <td>必須</td>
+                    <td>OpenAI の API キー</td>
+                    <td>必須（OpenAI の管理画面で発行します）</td>
                 </tr>
             </tbody>
         </table>
@@ -125,7 +181,7 @@
 
         <footer class="manual-footer">
             <p>作者: <a href="https://www.tsuyoshikashiwazaki.jp/profile/" target="_blank" rel="noopener">柏崎剛（Tsuyoshi Kashiwazaki）</a></p>
-            <p>プラグイン: Kashiwazaki SEO Auto Description v1.0.1</p>
+            <p>プラグイン: Kashiwazaki SEO Auto Description v1.0.2</p>
         </footer>
     </main>
     <div class="lightbox"></div>

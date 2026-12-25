@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>設定画面 - Auto Description マニュアル</title>
+    <link rel="stylesheet" href="css/style.css?v=1">
+</head>
+<body>
+    <button class="hamburger-btn" aria-label="メニューを開く">&#9776;</button>
+    <nav class="sidebar">
+        <div class="sidebar-header">
+            <h2 style="color:#fff;">Auto Description</h2>
+            <span class="version">v1.0.2</span>
+            <img src="images/main-visual.png" alt="" style="width:100%;border-radius:4px;margin-top:8px;">
+        </div>
+        <ul>
+            <li><a href="index.html">概要</a></li>
+            <li><a href="setup.html">インストール・初期設定</a></li>
+            <li><a href="settings.html">設定画面</a></li>
+            <li><a href="editor.html">編集画面での生成</a></li>
+            <li><a href="bulk-generation.html">一括ディスクリプション生成</a></li>
+            <li><a href="troubleshooting.html">トラブルシューティング</a></li>
+        </ul>
+    </nav>
+    <main class="content">
+        <h1>設定画面</h1>
+
+        <p class="lead">左メニューの「Kashiwazaki SEO Auto Description」を開くと表示される、「設定」タブのすべての項目の説明です。</p>
+
+        <figure class="screenshot">
+            <img src="images/screenshots/01-settings-page.png" alt="「設定」タブの全体。上から「OpenAI との接続」「生成するディスクリプション」「抜粋への登録とデータの扱い」の 3 つの枠と、「設定を保存」のボタンがある" class="lightbox-trigger">
+            <figcaption>「設定」タブの全体</figcaption>
+        </figure>
+
+        <h2>画面の構成</h2>
+        <p>画面は 3 つの枠に分かれています。</p>
+        <table>
+            <thead>
+                <tr>
+                    <th style="width:40%;">枠</th>
+                    <th>項目</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><a href="#connection">OpenAI との接続</a></td>
+                    <td>OpenAI API キー、AI モデル</td>
+                </tr>
+                <tr>
+                    <td><a href="#generation">生成するディスクリプション</a></td>
+                    <td>文字数、編集画面に表示する投稿タイプ</td>
+                </tr>
+                <tr>
+                    <td><a href="#data">抜粋への登録とデータの扱い</a></td>
+                    <td>記事の更新日、プラグイン削除時のデータ</td>
+                </tr>
+                <tr>
+                    <td>（画面の下）</td>
+                    <td>「設定を保存」ボタン</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <p>項目の名前の横の「？」にマウスを合わせると（キーボードでは Tab キーで選ぶと）、その項目の説明が表示されます。</p>
+        <figure class="screenshot">
+            <img src="images/screenshots/06-settings-tip.png" alt="「AI モデル」の横の「？」に合わせたところ。黒い吹き出しに項目の説明が表示されている" class="lightbox-trigger">
+            <figcaption>「？」に合わせると、項目の説明が表示されます</figcaption>
+        </figure>
+        <div class="callout callout-warning">
+            <p class="callout-title">変えたあとは「設定を保存」</p>
+            <p>項目を変えたあとは、画面のいちばん下の「設定を保存」を押してください。押さずにページを離れると、変更は反映されません。</p>
+        </div>
+
+        <h2 id="connection">OpenAI との接続</h2>
+
+        <h3>OpenAI API キー</h3>
+        <p>OpenAI の管理画面で発行した API キーを入力します。文章の生成に使います。入力した文字は、伏せ字で表示されます。</p>
+        <table>
+            <thead>
+                <tr>
+                    <th style="width:24%;">ボタン</th>
+                    <th>動き</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>表示／隠す</td>
+                    <td>伏せ字になっているキーを、文字で表示します。もう一度押すと、伏せ字に戻ります</td>
+                </tr>
+                <tr>
+                    <td>接続テスト</td>
+                    <td>欄に入っているキーで、OpenAI に接続できるかを確かめます。選んでいる AI モデルが使えるかどうかも、あわせて確かめます</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <p>「接続テスト」を押すと、「OpenAI に接続して確かめています…」と表示されたあと、欄の下に結果が表示されます。</p>
+        <table>
+            <thead>
+                <tr>
+                    <th style="width:56%;">表示される文</th>
+                    <th>意味</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>OpenAI に接続できました。API キーは有効です。モデル「…」も利用できます。</td>
+                    <td>キーも、選んでいるモデルも使えます</td>
+                </tr>
+                <tr>
+                    <td>OpenAI に接続できました。API キーは有効です。<br>モデル「…」は、この API キーで使えるモデルの一覧にありません。別のモデルを選んでください。</td>
+                    <td>キーは使えますが、選んでいるモデルが使えません。AI モデルを選び直します</td>
+                </tr>
+                <tr>
+                    <td>OpenAI に接続できました。API キーは有効です。<br>モデル「…」は（日付）に提供が終了します。別のモデルへの切り替えをおすすめします。</td>
+                    <td>いまは使えますが、近く使えなくなるモデルです</td>
+                </tr>
+                <tr>
+                    <td>OpenAI に接続できました。API キーは有効です。<br>モデル ID に使えない文字が入っているため、モデルは確かめていません。半角の英数字と、記号 . _ : / - が使えます（100 文字まで）。</td>
+                    <td>キーは使えます。「その他」で入力したモデル ID を直してから、もう一度確かめます</td>
+                </tr>
+                <tr>
+                    <td>API キーを入力してください。</td>
+                    <td>欄が空です</td>
+                </tr>
+                <tr>
+                    <td>OpenAI の API キーが正しくありません。設定画面で API キーを確かめてください。</td>
+                    <td>キーが違うか、無効になっています。貼り付け直します</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <p>このほかの文が出たときは、<a href="troubleshooting.html#messages">トラブルシューティング</a>をご覧ください。</p>
+
+        <h3 id="model">AI モデル</h3>
+        <p>文章を作る AI の種類です。迷ったら、いちばん上のモデルのままで使えます。</p>
+        <table>
+            <thead>
+                <tr>
+                    <th style="width:40%;">選択肢</th>
+                    <th>説明</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>GPT-6 Luna（低コスト・おすすめ）</td>
+                    <td>はじめに選ばれているモデルです</td>
+                </tr>
+                <tr>
+                    <td>GPT-6.1 Terra（より自然な文章）</td>
+                    <td>一覧から選べるモデルです</td>
+                </tr>
+                <tr>
+                    <td>GPT-6.2 Sol（高性能）</td>
+                    <td>一覧から選べるモデルです</td>
+                </tr>
+                <tr>
+                    <td>その他（モデル ID を入力）</td>
+                    <td>一覧にないモデルを使うときに選びます。下に「モデル ID」の欄が出るので、OpenAI のモデル ID（例: gpt-6.3-astra）を入力します。半角の英数字と、記号 . _ : / - が使えます（100 文字まで）</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <p>利用料金は、モデルごとに違います。くわしくは、OpenAI の料金表で確かめてください。</p>
+        <figure class="screenshot">
+            <img src="images/screenshots/05-settings-model-custom.png" alt="AI モデルで「その他（モデル ID を入力）」を選んだところ。下に「モデル ID」の入力欄と、使える文字の説明が表示されている" class="lightbox-trigger">
+            <figcaption>「その他」を選ぶと、モデル ID の欄が表示されます</figcaption>
+        </figure>
+        <div class="callout callout-note">
+            <p class="callout-title">モデル ID を入力するとき</p>
+            <p>欄が空のときや、使えない文字が入っているときは、「設定を保存」を押しても保存されず、欄のそばに案内が表示されます。入力した内容は残るので、直してから、もう一度押してください。入力したモデルが実際に使えるかどうかは、「接続テスト」で確かめられます。</p>
+        </div>
+
+        <h3 id="fallback">モデルが使えないときの自動切り替え</h3>
+        <p>選んだモデルが OpenAI で使えない（提供が終わった、この API キーでは使えない、など）と返されたときは、一覧のほかのモデルで、自動で生成を続けます。そのときは、結果に「設定のモデル「…」が使えないため、「…」で生成しました。」と表示されます。</p>
+        <p>「使えない」と返されたモデルは、約 1 時間、使用を見合わせます。その間は、設定画面と一括画面の上に、次の案内が表示されます。時間がたつと、自動でもう一度試します。</p>
+        <figure class="screenshot">
+            <img src="images/screenshots/08-settings-paused.png" alt="設定画面の上に表示された案内。「OpenAI から「使えない」と返されたため、次のモデルの使用を見合わせています」という文と、「今すぐ戻す」のボタンがある" class="lightbox-trigger">
+            <figcaption>使用を見合わせているモデルがあるときの案内</figcaption>
+        </figure>
+
+        <p>すぐに試し直したいときは、「今すぐ戻す」を押します。「見合わせをやめました。次の生成から、設定のモデルをもう一度試します。」と表示されます。</p>
+        <p>OpenAI 側の一時的な障害のときも、ほかのモデルで生成を続けます（この場合、見合わせはしません）。</p>
+        <div class="callout callout-tip">
+            <p class="callout-title">案内が何度も出るとき</p>
+            <p>選んでいるモデルが、使えなくなっている可能性があります。「接続テスト」でモデルが使えるかを確かめて、AI モデルを選び直してください。</p>
+        </div>
+
+        <h2 id="generation">生成するディスクリプション</h2>
+
+        <h3>文字数</h3>
+        <p>生成する文章の長さです。AI は、この文字数を超えない範囲で、近い長さの文章を作ります。</p>
+        <table>
+            <thead>
+                <tr>
+                    <th style="width:64%;">選択肢</th>
+                    <th>はじめの値</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>80 文字／100 文字／150 文字／200 文字／300 文字／500 文字</td>
+                    <td>150 文字</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <p>AI が作った文章が長すぎたときは、最後の文の終わりまでを使うか、短くまとめ直すために、もう 1 回 OpenAI に問い合わせます。それでも収まらないときだけ、文字数に合わせて切り、終わりに「…」を付けます。</p>
+        <p>本文が短い記事では、文章はこれより短くなります。変えた文字数は、次に生成する分から使われます。すでに保存してある文章は変わりません。</p>
+
+        <h3>編集画面に表示する投稿タイプ</h3>
+        <p>チェックした投稿タイプの編集画面に、ディスクリプションを生成するパネルを表示します。はじめは「投稿」と「固定ページ」にチェックが入っています。</p>
+        <table>
+            <thead>
+                <tr>
+                    <th style="width:24%;">ボタン</th>
+                    <th>動き</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>すべて選択</td>
+                    <td>すべての投稿タイプにチェックを入れます</td>
+                </tr>
+                <tr>
+                    <td>すべて解除</td>
+                    <td>すべてのチェックを外します</td>
+                </tr>
+                <tr>
+                    <td>基本のみ</td>
+                    <td>「投稿」「固定ページ」「メディア」だけにチェックを入れます</td>
+                </tr>
+            </tbody>
+        </table>
+        <figure class="screenshot">
+            <img src="images/screenshots/09-settings-length-types.png" alt="「生成するディスクリプション」の枠。文字数の選択と、投稿タイプのチェック欄が並んでいる" class="lightbox-trigger">
+            <figcaption>「生成するディスクリプション」の枠（投稿タイプの一覧は、サイトによって変わります）</figcaption>
+        </figure>
+
+        <p>一覧には、投稿・固定ページ・メディアのほか、サイトで公開されているカスタム投稿タイプが並びます。ボタンを押しただけでは保存されないので、「設定を保存」を押してください。</p>
+        <div class="callout callout-note">
+            <p class="callout-title">一括生成との関係</p>
+            <p>一括生成は、ここでの選択にかかわらず、公開済みの記事すべてが対象です。すべてのチェックを外して保存すると、どの編集画面にもパネルは表示されませんが、一括生成は使えます。</p>
+        </div>
+
+        <h2 id="data">抜粋への登録とデータの扱い</h2>
+        <figure class="screenshot">
+            <img src="images/screenshots/10-settings-data.png" alt="「抜粋への登録とデータの扱い」の枠。「記事の更新日」と「プラグイン削除時のデータ」のチェック欄と、「設定を保存」のボタンがある" class="lightbox-trigger">
+            <figcaption>「抜粋への登録とデータの扱い」の枠と、「設定を保存」ボタン</figcaption>
+        </figure>
+
+        <h3>記事の更新日</h3>
+        <p>一括画面の「ディスクリプションを抜粋に登録」で抜粋を書き換えたときに、記事の更新日をどうするかを決めます。</p>
+        <table>
+            <thead>
+                <tr>
+                    <th style="width:50%;">「抜粋に登録しても、記事の更新日を変えない」</th>
+                    <th>動き</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>チェックあり（はじめの設定）</td>
+                    <td>抜粋に登録しても、記事の更新日は変わりません</td>
+                </tr>
+                <tr>
+                    <td>チェックなし</td>
+                    <td>記事の更新日は、登録した日時になります</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <p>更新日を表示しているサイトで、説明文を入れただけの記事が「更新された記事」として扱われないようにするための設定です。抜粋を入れたことも更新として扱いたいときは、チェックを外します。</p>
+
+        <h3 id="delete-data">プラグイン削除時のデータ</h3>
+        <p>プラグインを削除したときに、記事ごとに保存したディスクリプションをどうするかを決めます。</p>
+        <table>
+            <thead>
+                <tr>
+                    <th style="width:50%;">「記事ごとに保存したディスクリプションも削除する」</th>
+                    <th>プラグインを削除したとき</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>チェックなし（はじめの設定）</td>
+                    <td>この画面の設定は消えますが、記事ごとに保存したディスクリプションは残ります。プラグインを入れ直すと、また使えます</td>
+                </tr>
+                <tr>
+                    <td>チェックあり</td>
+                    <td>設定と一緒に、記事ごとに保存したディスクリプションも消えます</td>
+                </tr>
+            </tbody>
+        </table>
+        <div class="callout callout-warning">
+            <p class="callout-title">消したデータは元に戻せません</p>
+            <p>チェックを入れてプラグインを削除すると、記事ごとに保存したディスクリプションは元に戻せません。なお、抜粋に登録した文章は、記事の抜粋として残ります。</p>
+        </div>
+
+        <h2>設定を保存</h2>
+        <p>「設定を保存」を押すと、この画面の項目がすべて保存され、画面の上に「設定を保存しました。」と表示されます。</p>
+
+        <h2>この画面に出る案内</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th style="width:56%;">表示される文</th>
+                    <th>意味</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>設定を保存しました。</td>
+                    <td>設定が保存されました</td>
+                </tr>
+                <tr>
+                    <td>入力したモデル ID は使えないため、AI モデルを「…」にしました。</td>
+                    <td>「その他」で入力したモデルが、OpenAI での提供が終わるものだったため、はじめのモデルにしました</td>
+                </tr>
+                <tr>
+                    <td>以前選んでいたモデル（…）は OpenAI での提供が終わるため、いまは「…」で生成します。「設定を保存」を押すと、この案内は消えます。</td>
+                    <td>前に選んでいたモデルが、提供の終わるモデルでした。表示されているモデルで生成します</td>
+                </tr>
+                <tr>
+                    <td>OpenAI から「使えない」と返されたため、次のモデルの使用を見合わせています: …</td>
+                    <td><a href="#fallback">モデルが使えないときの自動切り替え</a>が働いています</td>
+                </tr>
+                <tr>
+                    <td>見合わせをやめました。次の生成から、設定のモデルをもう一度試します。</td>
+                    <td>「今すぐ戻す」を押した結果です</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <nav class="page-nav">
+            <a href="setup.html" class="prev">&laquo; インストール・初期設定</a>
+            <a href="editor.html" class="next">編集画面での生成 &raquo;</a>
+        </nav>
+
+        <footer class="manual-footer">
+            <p>作者: <a href="https://www.tsuyoshikashiwazaki.jp/profile/" target="_blank" rel="noopener">柏崎剛（Tsuyoshi Kashiwazaki）</a></p>
+            <p>プラグイン: Kashiwazaki SEO Auto Description v1.0.2</p>
+        </footer>
+    </main>
+    <div class="lightbox"></div>
+    <script src="js/manual.js?v=1"></script>
+</body>
+</html>

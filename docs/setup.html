@@ -11,12 +11,14 @@
     <nav class="sidebar">
         <div class="sidebar-header">
             <h2 style="color:#fff;">Auto Description</h2>
-            <span class="version">v1.0.1</span>
+            <span class="version">v1.0.2</span>
             <img src="images/main-visual.png" alt="" style="width:100%;border-radius:4px;margin-top:8px;">
         </div>
         <ul>
             <li><a href="index.html">概要</a></li>
             <li><a href="setup.html">インストール・初期設定</a></li>
+            <li><a href="settings.html">設定画面</a></li>
+            <li><a href="editor.html">編集画面での生成</a></li>
             <li><a href="bulk-generation.html">一括ディスクリプション生成</a></li>
             <li><a href="troubleshooting.html">トラブルシューティング</a></li>
         </ul>
@@ -24,156 +26,221 @@
     <main class="content">
         <h1>インストール・初期設定</h1>
 
-        <p class="lead">プラグインのインストールから初期設定まで、ステップバイステップで解説します。</p>
+        <p class="lead">プラグインを入れてから、最初の 1 件を生成するまでの手順です。</p>
 
-        <h2>インストール手順</h2>
+        <h2>1. プラグインを入れる</h2>
         <div class="step">
             <span class="step-number">1</span>
-            <div class="step-body">
-                <p>プラグインファイルを <code>/wp-content/plugins/</code> にアップロード</p>
+            <div class="step-content">
+                <p>プラグインの ZIP ファイルを用意します。</p>
             </div>
         </div>
         <div class="step">
             <span class="step-number">2</span>
-            <div class="step-body">
-                <p>WordPress管理画面「プラグイン」から有効化</p>
+            <div class="step-content">
+                <p>WordPress の管理画面で「プラグイン」→「プラグインを追加」→「プラグインのアップロード」を開き、ZIP ファイルを選んで「今すぐインストール」を押します。</p>
             </div>
         </div>
         <div class="step">
             <span class="step-number">3</span>
-            <div class="step-body">
-                <p>左メニューに「Kashiwazaki SEO Auto Description」が追加される</p>
-            </div>
-        </div>
-
-        <div class="callout callout-tip">
-            <p>メニューは管理画面左サイドバーの「Kashiwazaki SEO Auto Description」からアクセスできます。</p>
-        </div>
-
-        <h2>管理画面の構成</h2>
-        <div class="screenshot">
-            <img src="images/screenshots/01-settings-page.png" alt="設定画面" class="lightbox-trigger">
-        </div>
-
-        <h2>OpenAI APIキーの設定</h2>
-        <div class="step">
-            <span class="step-number">1</span>
-            <div class="step-body">
-                <p><a href="https://platform.openai.com/" target="_blank" rel="noopener">https://platform.openai.com/</a> でOpenAIアカウントを作成</p>
-            </div>
-        </div>
-        <div class="step">
-            <span class="step-number">2</span>
-            <div class="step-body">
-                <p>APIキーを発行（sk-で始まる文字列）</p>
-            </div>
-        </div>
-        <div class="step">
-            <span class="step-number">3</span>
-            <div class="step-body">
-                <p>設定画面の「OpenAI API Key」欄にAPIキーを貼り付け</p>
+            <div class="step-content">
+                <p>「プラグインを有効化」を押します。</p>
             </div>
         </div>
         <div class="step">
             <span class="step-number">4</span>
-            <div class="step-body">
-                <p>「APIキーテスト」ボタンをクリックして接続を確認</p>
+            <div class="step-content">
+                <p>左メニューに「Kashiwazaki SEO Auto Description」が追加されます。</p>
+            </div>
+        </div>
+        <figure class="screenshot">
+            <img src="images/screenshots/00-menu-location.png" alt="管理画面の左メニュー。「設定」の下に「Kashiwazaki SEO Auto Description」がある" class="lightbox-trigger">
+            <figcaption>左メニューの「Kashiwazaki SEO Auto Description」を押すと、設定画面が開きます</figcaption>
+        </figure>
+
+        <p>「プラグイン」の一覧に表示される「設定」「一括生成」のリンクからも、同じ画面を開けます。</p>
+
+        <h2>2. OpenAI の API キーを用意する</h2>
+        <div class="step">
+            <span class="step-number">1</span>
+            <div class="step-content">
+                <p><a href="https://platform.openai.com/api-keys" target="_blank" rel="noopener">OpenAI の管理画面</a>を開き、API キーを発行します（OpenAI のアカウントが必要です）。</p>
+            </div>
+        </div>
+        <div class="step">
+            <span class="step-number">2</span>
+            <div class="step-content">
+                <p>発行されたキー（sk- で始まる文字列）をコピーします。</p>
+            </div>
+        </div>
+        <div class="callout callout-warning">
+            <p class="callout-title">API キーの扱い</p>
+            <p>API キーは、ほかの人に知らせないでください。文章を生成するたびに、このキーを発行した OpenAI のアカウントに利用料金がかかります。</p>
+        </div>
+
+        <h2>3. API キーを登録して、接続を確かめる</h2>
+        <div class="step">
+            <span class="step-number">1</span>
+            <div class="step-content">
+                <p>左メニューの「Kashiwazaki SEO Auto Description」を開きます（「設定」タブが開きます）。</p>
+            </div>
+        </div>
+        <div class="step">
+            <span class="step-number">2</span>
+            <div class="step-content">
+                <p>「OpenAI API キー」の欄に、キーを貼り付けます。入力した文字は伏せ字で表示されます。「表示」を押すと、文字を確かめられます。</p>
+            </div>
+        </div>
+        <div class="step">
+            <span class="step-number">3</span>
+            <div class="step-content">
+                <p>「接続テスト」を押します。「OpenAI に接続できました。API キーは有効です。」と表示されれば、このキーは使えます。</p>
+            </div>
+        </div>
+        <figure class="screenshot">
+            <img src="images/screenshots/04-settings-key-test.png" alt="接続テストに成功した設定画面。API キーの欄の下に、緑の文字で結果が表示されている" class="lightbox-trigger">
+            <figcaption>接続テストに成功したときの表示。選んでいるモデルが使えるかどうかも、あわせて表示されます</figcaption>
+        </figure>
+        <div class="step">
+            <span class="step-number">4</span>
+            <div class="step-content">
+                <p>画面のいちばん下の「設定を保存」を押します。</p>
             </div>
         </div>
         <div class="step">
             <span class="step-number">5</span>
-            <div class="step-body">
-                <p>「設定を保存」をクリック</p>
+            <div class="step-content">
+                <p>画面の上に「設定を保存しました。」と表示されれば、登録は完了です。</p>
             </div>
         </div>
-
-        <div class="callout callout-warning">
-            <p>APIキーは外部に漏らさないでください。APIの利用には従量課金が発生します。</p>
+        <figure class="screenshot">
+            <img src="images/screenshots/07-settings-saved.png" alt="設定を保存した直後の設定画面。画面の上に「設定を保存しました。」と表示されている" class="lightbox-trigger">
+            <figcaption>保存すると、画面の上に「設定を保存しました。」と表示されます</figcaption>
+        </figure>
+        <div class="callout callout-note">
+            <p class="callout-title">接続テストと保存は別です</p>
+            <p>接続テストは、欄に入力してあるキーで確かめます。保存する前でも試せますが、テストに成功しただけでは保存されません。必ず「設定を保存」を押してください。</p>
         </div>
 
-        <h2>AIモデルの選択</h2>
+        <h2>4. 最初の 1 件を生成してみる</h2>
+        <div class="step">
+            <span class="step-number">1</span>
+            <div class="step-content">
+                <p>投稿か固定ページの編集画面を開きます。</p>
+            </div>
+        </div>
+        <div class="step">
+            <span class="step-number">2</span>
+            <div class="step-content">
+                <p>画面の右側のサイドバーの下のほうにある、「Kashiwazaki SEO Auto Description」のパネルを探します。</p>
+            </div>
+        </div>
+        <div class="step">
+            <span class="step-number">3</span>
+            <div class="step-content">
+                <p>「ディスクリプションを生成」を押します。数秒で、欄に文章が入り、「生成して保存しました。」と表示されます。</p>
+            </div>
+        </div>
+        <figure class="screenshot">
+            <img src="images/screenshots/18-meta-box-empty.png" alt="生成する前のパネル。文章の欄は空で、「ディスクリプションを生成」のボタンがある" class="lightbox-trigger">
+            <figcaption>生成する前のパネル。「ディスクリプションを生成」を押すと、本文をもとに文章が作られます</figcaption>
+        </figure>
+
+        <p>くわしい使い方は<a href="editor.html">編集画面での生成</a>を、公開済みの記事をまとめて生成する方法は<a href="bulk-generation.html">一括ディスクリプション生成</a>をご覧ください。</p>
+
+        <h2>はじめの設定</h2>
+        <p>有効にした直後は、次の設定になっています。変えたいときは<a href="settings.html">設定画面</a>で変えられます。</p>
         <table>
             <thead>
                 <tr>
-                    <th style="width:25%;">モデル</th>
-                    <th>特徴</th>
-                    <th style="width:15%;">コスト</th>
+                    <th style="width:40%;">項目</th>
+                    <th>はじめの値</th>
                 </tr>
             </thead>
             <tbody>
                 <tr>
-                    <td>GPT-4.1 Nano</td>
-                    <td>最も経済的。基本的な品質</td>
-                    <td>最低</td>
+                    <td>AI モデル</td>
+                    <td>GPT-6 Luna（低コスト・おすすめ）</td>
                 </tr>
                 <tr>
-                    <td>GPT-4.1 Mini</td>
-                    <td>コストパフォーマンスが良い</td>
-                    <td>中</td>
+                    <td>文字数</td>
+                    <td>150 文字</td>
                 </tr>
                 <tr>
-                    <td>GPT-4.1</td>
-                    <td>高性能。最高品質</td>
-                    <td>最高</td>
+                    <td>編集画面に表示する投稿タイプ</td>
+                    <td>投稿、固定ページ</td>
+                </tr>
+                <tr>
+                    <td>記事の更新日</td>
+                    <td>抜粋に登録しても変えない（チェックあり）</td>
+                </tr>
+                <tr>
+                    <td>プラグイン削除時のデータ</td>
+                    <td>記事ごとに保存したディスクリプションは残す（チェックなし）</td>
                 </tr>
             </tbody>
         </table>
 
-        <div class="callout callout-tip">
-            <p>デフォルトのGPT-4.1 Nanoで十分な品質が得られます。高品質が必要な場合はGPT-4.1を選択してください。</p>
-        </div>
+        <h2>使える人</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th style="width:50%;">画面</th>
+                    <th>使える人</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>「設定」タブ、「一括ディスクリプション生成＆登録」タブ</td>
+                    <td>管理者</td>
+                </tr>
+                <tr>
+                    <td>編集画面のパネル</td>
+                    <td>その記事を編集できる人（たとえば投稿者は、自分の記事で生成できます）</td>
+                </tr>
+            </tbody>
+        </table>
 
-        <h2>Description文字数の設定</h2>
-        <p>80〜500文字から選択できます（デフォルト150文字）。SEOの観点から、検索結果に表示される文字数に合わせて設定してください。</p>
-
-        <h2>対応する投稿タイプの選択</h2>
-        <p>チェックボックスで、ディスクリプション生成を有効にする投稿タイプを選択できます。投稿・固定ページ・カスタム投稿タイプ・メディアに対応しています。</p>
-
-        <h2>投稿編集画面のメタボックス</h2>
-        <div class="screenshot">
-            <img src="images/screenshots/03-meta-box.png" alt="メタボックス" class="lightbox-trigger">
-        </div>
-
-        <h2>メタボックスの使い方</h2>
-        <div class="step">
-            <span class="step-number">1</span>
-            <div class="step-body">
-                <p>投稿の編集画面を開く</p>
-            </div>
-        </div>
-        <div class="step">
-            <span class="step-number">2</span>
-            <div class="step-body">
-                <p>「Kashiwazaki SEO Auto Description」メタボックスを確認</p>
-            </div>
-        </div>
-        <div class="step">
-            <span class="step-number">3</span>
-            <div class="step-body">
-                <p>「&#10024; description生成」ボタンをクリック</p>
-            </div>
-        </div>
-        <div class="step">
-            <span class="step-number">4</span>
-            <div class="step-body">
-                <p>AI生成されたディスクリプションが表示される</p>
-            </div>
-        </div>
-        <div class="step">
-            <span class="step-number">5</span>
-            <div class="step-body">
-                <p>「&#128203; descriptionをコピー」でクリップボードにコピー</p>
-            </div>
+        <h2>更新・停止・削除したとき</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th style="width:34%;">操作</th>
+                    <th style="width:16%;">設定</th>
+                    <th>記事ごとに保存したディスクリプション</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>プラグインを新しいものに入れ替える</td>
+                    <td>残ります</td>
+                    <td>残ります</td>
+                </tr>
+                <tr>
+                    <td>プラグインを停止する（無効化）</td>
+                    <td>残ります</td>
+                    <td>残ります（編集画面のパネルと左メニューが出なくなるだけです）</td>
+                </tr>
+                <tr>
+                    <td>プラグインを削除する</td>
+                    <td>消えます</td>
+                    <td>はじめの設定では残ります。<a href="settings.html#delete-data">「プラグイン削除時のデータ」</a>にチェックを入れてあるときだけ、一緒に消えます</td>
+                </tr>
+            </tbody>
+        </table>
+        <div class="callout callout-note">
+            <p class="callout-title">抜粋に登録した文章</p>
+            <p>抜粋に登録した文章は、記事の抜粋として保存されています。プラグインを停止・削除しても、抜粋はそのまま残ります。</p>
         </div>
 
         <nav class="page-nav">
             <a href="index.html" class="prev">&laquo; 概要</a>
-            <a href="bulk-generation.html" class="next">一括ディスクリプション生成 &raquo;</a>
+            <a href="settings.html" class="next">設定画面 &raquo;</a>
         </nav>
 
         <footer class="manual-footer">
             <p>作者: <a href="https://www.tsuyoshikashiwazaki.jp/profile/" target="_blank" rel="noopener">柏崎剛（Tsuyoshi Kashiwazaki）</a></p>
-            <p>プラグイン: Kashiwazaki SEO Auto Description v1.0.1</p>
+            <p>プラグイン: Kashiwazaki SEO Auto Description v1.0.2</p>
         </footer>
     </main>
     <div class="lightbox"></div>

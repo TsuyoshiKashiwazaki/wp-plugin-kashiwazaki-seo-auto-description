@@ -1,0 +1,57 @@
+# === 開発ツールの設定 ===
+CLAUDE.md
+.claude/
+.codex
+.cursor/
+.aider*
+.copilot/
+.github/copilot/
+
+# === 作業用の一時ファイル ===
+.playwright-mcp/
+.tmp/
+.3ai-work/
+/-f
+/-t
+/-t.progress
+test-*.js
+docs/.inventory.md
+
+# === 作業用の画像と控え ===
+/*.png
+/*.jpg
+/*.jpeg
+/*.gif
+/*.bmp
+/*.md.bak
+
+# === 依存管理 ===
+/vendor/
+/node_modules/
+composer.json
+composer.lock
+package.json
+package-lock.json
+
+# === IDE ===
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# === OS ===
+.DS_Store
+Thumbs.db
+
+# === ビルド ===
+/build/
+/dist/
+*.log
+
+# === PHPUnit ===
+.phpunit.result.cache
+.phpunit.cache/
+
+# === WordPress ===
+wp-config.php

@@ -11,12 +11,14 @@
     <nav class="sidebar">
         <div class="sidebar-header">
             <h2 style="color:#fff;">Auto Description</h2>
-            <span class="version">v1.0.1</span>
+            <span class="version">v1.0.2</span>
             <img src="images/main-visual.png" alt="" style="width:100%;border-radius:4px;margin-top:8px;">
         </div>
         <ul>
             <li><a href="index.html">概要</a></li>
             <li><a href="setup.html">インストール・初期設定</a></li>
+            <li><a href="settings.html">設定画面</a></li>
+            <li><a href="editor.html">編集画面での生成</a></li>
             <li><a href="bulk-generation.html">一括ディスクリプション生成</a></li>
             <li><a href="troubleshooting.html">トラブルシューティング</a></li>
         </ul>
@@ -24,151 +26,280 @@
     <main class="content">
         <h1>トラブルシューティング</h1>
 
-        <p class="lead">よくある問題とその解決方法をまとめています。</p>
+        <p class="lead">うまくいかないときに確かめることと、画面に出る文ごとの対処です。</p>
 
-        <h2>ディスクリプションが生成されない</h2>
-        <p><strong>原因:</strong> OpenAI APIキーが未設定、または無効</p>
+        <h2>まず確かめること</h2>
+        <figure class="infographic">
+            <img src="images/infographics/check-order.png" alt="うまくいかないときに確かめる順番。API キー、利用料金の残高、AI モデル、記事の本文、動作ログの順に確かめる" class="lightbox-trigger">
+            <figcaption>うまくいかないときに確かめる順番</figcaption>
+        </figure>
         <div class="step">
             <span class="step-number">1</span>
-            <div class="step-body">
-                <p>設定画面でAPIキーが入力されているか確認</p>
+            <div class="step-content">
+                <p><strong>API キー</strong> … 設定画面の「接続テスト」を押して、「OpenAI に接続できました。API キーは有効です。」と表示されるかを確かめます。</p>
             </div>
         </div>
         <div class="step">
             <span class="step-number">2</span>
-            <div class="step-body">
-                <p>「APIキーテスト」ボタンで接続を確認</p>
+            <div class="step-content">
+                <p><strong>利用料金の残高</strong> … OpenAI の管理画面で、請求と利用上限の設定を確かめます。</p>
             </div>
         </div>
         <div class="step">
             <span class="step-number">3</span>
-            <div class="step-body">
-                <p>APIキーが <code>sk-</code> で始まる正しい形式か確認</p>
+            <div class="step-content">
+                <p><strong>AI モデル</strong> … 接続テストの結果に、選んでいるモデルが「利用できます」と表示されるかを確かめます。使えないときは、<a href="settings.html#model">AI モデル</a>を選び直します。</p>
             </div>
         </div>
         <div class="step">
             <span class="step-number">4</span>
-            <div class="step-body">
-                <p>OpenAIアカウントにクレジットが残っているか確認</p>
-            </div>
-        </div>
-        <div class="callout callout-tip">
-            <p>APIキーが正しくてもクレジット残高がない場合はエラーになります。OpenAIダッシュボードで残高を確認してください。</p>
-        </div>
-
-        <h2>生成結果が期待と異なる</h2>
-        <p><strong>原因:</strong> AIモデルや文字数設定が最適でない</p>
-        <div class="step">
-            <span class="step-number">1</span>
-            <div class="step-body">
-                <p>より高性能なモデル（GPT-4.1）に変更して試す</p>
+            <div class="step-content">
+                <p><strong>記事の本文</strong> … 本文が空の記事は、生成できません。</p>
             </div>
         </div>
         <div class="step">
-            <span class="step-number">2</span>
-            <div class="step-body">
-                <p>文字数設定を調整する（短すぎると情報不足、長すぎると冗長に）</p>
-            </div>
-        </div>
-        <div class="step">
-            <span class="step-number">3</span>
-            <div class="step-body">
-                <p>記事の本文が十分に書かれているか確認（AIは本文から内容を読み取る）</p>
-            </div>
-        </div>
-        <div class="callout callout-note">
-            <p>AIは本文の最初の約3000文字を参照します。記事の冒頭に重要な情報を含めることで、より適切なディスクリプションが生成されます。</p>
-        </div>
-
-        <h2>一括生成が途中で止まる</h2>
-        <p><strong>原因:</strong> APIレート制限またはタイムアウト</p>
-        <div class="step">
-            <span class="step-number">1</span>
-            <div class="step-body">
-                <p>しばらく待ってから再実行する（OpenAI APIにはレート制限がある）</p>
-            </div>
-        </div>
-        <div class="step">
-            <span class="step-number">2</span>
-            <div class="step-body">
-                <p>一度に処理する件数を減らす（50件以下を推奨）</p>
-            </div>
-        </div>
-        <div class="step">
-            <span class="step-number">3</span>
-            <div class="step-body">
-                <p>ブラウザの開発者ツールでエラーログを確認</p>
-            </div>
-        </div>
-        <div class="callout callout-warning">
-            <p>処理中はブラウザのタブを閉じたり、ページを遷移しないでください。処理が中断されます。</p>
-        </div>
-
-        <h2>メタボックスが投稿編集画面に表示されない</h2>
-        <p><strong>原因:</strong> 投稿タイプが有効化されていない</p>
-        <div class="step">
-            <span class="step-number">1</span>
-            <div class="step-body">
-                <p>設定画面で「対応する投稿タイプ」を確認</p>
-            </div>
-        </div>
-        <div class="step">
-            <span class="step-number">2</span>
-            <div class="step-body">
-                <p>対象の投稿タイプにチェックを入れて保存</p>
-            </div>
-        </div>
-        <div class="step">
-            <span class="step-number">3</span>
-            <div class="step-body">
-                <p>ブロックエディタの場合、サイドバーの「投稿」タブ内にメタボックスが表示される</p>
+            <span class="step-number">5</span>
+            <div class="step-content">
+                <p><strong>動作ログ</strong> … 編集画面のパネルの「動作ログ」に、失敗の理由が記録されています。</p>
             </div>
         </div>
 
-        <h2>動作要件</h2>
+        <h2 id="messages">画面に出る文と対処</h2>
+        <p>失敗したときは、編集画面のパネルや、一括画面の記録に、理由が表示されます。文の後ろに、OpenAI から返ってきた英語の文が「（OpenAI からの返答: …）」の形で付くことがあります（API キーは伏せて表示されます）。</p>
+
+        <h3>API キー・料金に関するもの</h3>
         <table>
             <thead>
                 <tr>
-                    <th style="width:35%;">項目</th>
-                    <th>要件</th>
+                    <th style="width:56%;">表示される文</th>
+                    <th>対処</th>
                 </tr>
             </thead>
             <tbody>
                 <tr>
-                    <td>WordPress</td>
-                    <td>5.0以上</td>
+                    <td>OpenAI の API キーが設定されていません。設定画面で登録してください。</td>
+                    <td>設定画面で、API キーを登録して保存します</td>
                 </tr>
                 <tr>
-                    <td>PHP</td>
-                    <td>7.4以上</td>
+                    <td>OpenAI の API キーが正しくありません。設定画面で API キーを確かめてください。</td>
+                    <td>キーを貼り付け直します。前後に余分な文字が入っていないか、OpenAI の管理画面でキーが有効かを確かめます</td>
                 </tr>
                 <tr>
-                    <td>必要なAPI</td>
-                    <td>OpenAI API（APIキー必須）</td>
+                    <td>OpenAI の利用残高がないか、利用上限に達しています。OpenAI の管理画面で、請求と上限の設定を確かめてください。</td>
+                    <td>OpenAI の管理画面で、残高と利用上限を確かめます</td>
                 </tr>
                 <tr>
-                    <td>対応ブラウザ</td>
-                    <td>モダンブラウザ（Chrome, Firefox, Safari, Edge）</td>
+                    <td>この API キーでは OpenAI の API を利用できません（国・地域や権限の制限）。</td>
+                    <td>OpenAI の管理画面で、キーの権限や、利用できる地域を確かめます</td>
                 </tr>
             </tbody>
         </table>
 
-        <h2>技術仕様</h2>
-        <ul>
-            <li><strong>データ保存:</strong> wp_postmeta（生成済みディスクリプション）、wp_options（プラグイン設定）</li>
-            <li><strong>カスタムテーブル:</strong> なし</li>
-            <li><strong>外部通信:</strong> OpenAI API（https://api.openai.com/v1/chat/completions, https://api.openai.com/v1/models）</li>
-            <li><strong>通信方式:</strong> wp_remote_post / wp_remote_get（SSL有効、タイムアウト30秒）</li>
-            <li><strong>Cronイベント:</strong> なし</li>
-            <li><strong>メール送信:</strong> なし</li>
-            <li><strong>セキュリティ:</strong> nonce検証、capability チェック（manage_options）、入出力サニタイズ</li>
-        </ul>
+        <h3>AI モデルに関するもの</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th style="width:56%;">表示される文</th>
+                    <th>対処</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>モデル「…」は使えません。提供が終了したか、この API キーでは利用できないモデルです。設定画面で別のモデルを選んでください。</td>
+                    <td>設定画面で、別のモデルを選んで保存します</td>
+                </tr>
+                <tr>
+                    <td>どのモデルも使えませんでした（試したモデル: …）。OpenAI の管理画面で、この API キーで使えるモデルを確かめてください。使えるモデルが一覧にないときは、設定画面で「その他」を選び、モデル ID を入力します。</td>
+                    <td>一覧のモデルが、どれも使えませんでした。OpenAI の管理画面で使えるモデルを確かめて、「その他」でそのモデル ID を入力します</td>
+                </tr>
+                <tr>
+                    <td>設定のモデル「…」が使えないため、「…」で生成しました。</td>
+                    <td>失敗ではありません。設定のモデルが使えなかったので、ほかのモデルで生成しました。何度も出るときは、<a href="settings.html#fallback">モデルを選び直します</a></td>
+                </tr>
+            </tbody>
+        </table>
 
-        <h2>プラグインのアーキテクチャ</h2>
-        <figure class="infographic">
-            <img src="images/infographics/architecture.png" alt="プラグインのアーキテクチャ">
-            <figcaption>プラグインのアーキテクチャ</figcaption>
+        <h3>通信・OpenAI 側の状態に関するもの</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th style="width:56%;">表示される文</th>
+                    <th>対処</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>OpenAI への問い合わせが混み合っています。少し待ってからやり直してください。</td>
+                    <td>少し待ってから、もう一度試します。一括生成では、10 秒待って自動で 1 回やり直します</td>
+                </tr>
+                <tr>
+                    <td>OpenAI 側で一時的な障害が起きています（HTTP …）。時間をおいてやり直してください。</td>
+                    <td>時間をおいて、もう一度試します</td>
+                </tr>
+                <tr>
+                    <td>OpenAI からの応答が時間内に返りませんでした。時間をおいてやり直してください。<br>時間内に応答がありませんでした。少し待ってから、もう一度お試しください。</td>
+                    <td>時間をおいて、もう一度試します。記事に保存されたかどうかは、ページを読み込み直すと確かめられます</td>
+                </tr>
+                <tr>
+                    <td>OpenAI に接続できませんでした（…）</td>
+                    <td>サーバーから OpenAI に接続できていません。サーバーから外への通信が制限されていないかを、サーバーの管理者に確かめます</td>
+                </tr>
+                <tr>
+                    <td>OpenAI がリクエストを受け付けませんでした（HTTP …）。</td>
+                    <td>後ろに付いている OpenAI からの返答を確かめます。「その他」で入力したモデル ID が正しいかも確かめます</td>
+                </tr>
+                <tr>
+                    <td>OpenAI からの応答を読み取れませんでした。時間をおいてやり直してください。</td>
+                    <td>時間をおいて、もう一度試します</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h3>記事の内容・生成の結果に関するもの</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th style="width:56%;">表示される文</th>
+                    <th>対処</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>本文がありません。本文を入力してから生成してください。</td>
+                    <td>本文（または抜粋）を入力してから、もう一度試します</td>
+                </tr>
+                <tr>
+                    <td>AI から空の応答が返りました。もう一度お試しください。</td>
+                    <td>もう一度試します</td>
+                </tr>
+                <tr>
+                    <td>AI がこの内容での生成を断りました。本文の内容を確かめてください。</td>
+                    <td>本文の内容によっては、AI が文章を作らないことがあります。本文を確かめます</td>
+                </tr>
+                <tr>
+                    <td>文章が出来上がる前に、出力の上限に達しました。もう一度お試しください。</td>
+                    <td>もう一度試します。くり返すときは、別のモデルを選びます</td>
+                </tr>
+                <tr>
+                    <td>ディスクリプションが未生成のため、登録できません。</td>
+                    <td>先にディスクリプションを生成してから、抜粋に登録します</td>
+                </tr>
+                <tr>
+                    <td>ディスクリプションを保存できませんでした。時間をおいてやり直してください。</td>
+                    <td>時間をおいて、もう一度試します。くり返すときは、その記事を編集画面で開いて、保存できるかを確かめます</td>
+                </tr>
+                <tr>
+                    <td>抜粋を更新できませんでした…。</td>
+                    <td>記事を保存できませんでした。その記事を編集画面で開いて、保存できるかを確かめます</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h3>画面の操作に関するもの</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th style="width:56%;">表示される文</th>
+                    <th>対処</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>ページを開いてから時間がたったため、確認に失敗しました。ページを再読み込みしてから、もう一度お試しください。</td>
+                    <td>ページを読み込み直してから、もう一度試します（編集中の内容は、先に保存してください）</td>
+                </tr>
+                <tr>
+                    <td>この投稿を編集する権限がありません。<br>この記事を編集する権限がありません。<br>この操作をする権限がありません。</td>
+                    <td>その記事を編集できるユーザー、または管理者でログインして行います</td>
+                </tr>
+                <tr>
+                    <td>投稿が見つかりません。<br>記事が見つかりません。</td>
+                    <td>記事が削除されています。一覧を読み込み直します</td>
+                </tr>
+                <tr>
+                    <td>通信に失敗しました（…）。</td>
+                    <td>サイトとの通信に失敗しました。ページを読み込み直してから、もう一度試します</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h2 id="stopped">一括処理が途中で止まった</h2>
+        <p>一括生成は、続けても同じ失敗になるとき（API キーが正しくない、利用残高がない、など）や、失敗が続いたときに、残りの処理を止めます。利用料金がむだにかからないようにするためです。</p>
+        <figure class="screenshot">
+            <img src="images/screenshots/16-bulk-stopped.png" alt="途中で止まった一括画面。「途中で止めました（成功 0 件・失敗 1 件・未処理 2 件）」と表示され、赤い文字で「OpenAI の API キーが正しくありません。」「このまま続けても同じ失敗になるため、残りの処理を止めました。」と記録されている" class="lightbox-trigger">
+            <figcaption>API キーが正しくないときは、1 件目で止まります</figcaption>
         </figure>
+        <div class="step">
+            <span class="step-number">1</span>
+            <div class="step-content">
+                <p>記録に表示された理由を確かめて、原因を直します（上の<a href="#messages">画面に出る文と対処</a>）。</p>
+            </div>
+        </div>
+        <div class="step">
+            <span class="step-number">2</span>
+            <div class="step-content">
+                <p>一括画面を読み込み直して、残りの記事を選び直します。「未生成を選択」を押すと、まだ生成していない記事だけを選べます。</p>
+            </div>
+        </div>
+        <div class="step">
+            <span class="step-number">3</span>
+            <div class="step-content">
+                <p>もう一度「ディスクリプションを生成」を押します。</p>
+            </div>
+        </div>
+
+        <h2>よくある質問</h2>
+
+        <h3 id="no-panel">編集画面にパネルが表示されない</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th style="width:44%;">確かめること</th>
+                    <th>対処</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>設定画面の「編集画面に表示する投稿タイプ」</td>
+                    <td>その投稿タイプにチェックが入っているかを確かめます。変えたあとは「設定を保存」を押します</td>
+                </tr>
+                <tr>
+                    <td>ブロックエディターのサイドバー</td>
+                    <td>画面右上の「設定」ボタンでサイドバーを開き、「ブロック」ではなく「投稿」（固定ページでは「固定ページ」）のタブを選びます。パネルは、下のほうにあります</td>
+                </tr>
+                <tr>
+                    <td>クラシックエディターの「表示オプション」</td>
+                    <td>画面右上の「表示オプション」を開き、「Kashiwazaki SEO Auto Description」にチェックを入れます</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h3>生成したのに、ページの説明文が変わらない</h3>
+        <p>このプラグイン自体は、ページに説明文を出力しません。生成した文章は、記事ごとに保存されているだけです。<a href="bulk-generation.html#excerpt">抜粋に登録</a>して、抜粋を説明文として出力するテーマや SEO プラグインと組み合わせるか、<a href="editor.html#copy">コピー</a>して SEO プラグインの説明文の欄に貼り付けてください。</p>
+
+        <h3>文章が、設定の文字数より短い</h3>
+        <p>AI は、設定画面の「文字数」を超えない範囲で、近い長さの文章を作ります。記事に書かれていないことは足さないため、本文が短い記事では、文章も短くなります。本文を書き足すか、文字数を大きくしてから、もう一度生成します。</p>
+
+        <h3>文章の終わりが「…」になっている</h3>
+        <p>AI の文章が設定の文字数に収まらず、途中で切ったときの印です。もう一度生成するか、文字数を大きくしてから生成します。欄の文章を手で直すこともできます。</p>
+
+        <h3>クラシックエディターの抜粋の欄に「&amp;lt;」や「&amp;gt;」が入っている</h3>
+        <p>「&lt;title&gt;タグ」のように、HTML のタグの名前が入った文章を抜粋に登録すると、クラシックエディターの抜粋の欄では「&amp;lt;title&amp;gt;タグ」と表示されます。ページに出るときは、もとの「&lt;title&gt;タグ」という文字で表示されるので、直さずにそのまま使えます。</p>
+
+        <h3>生成するたびに、文章が変わる</h3>
+        <p>AI は毎回新しく文章を作るので、同じ記事でも同じ文章にはなりません。気に入った文章は、そのまま残すか、コピーして控えてください。</p>
+
+        <h3>一括画面に、記事が出てこない</h3>
+        <p>一括画面に出るのは、公開済みの記事です。下書きや予約投稿は出ません。絞り込みの条件（投稿タイプ・ディスクリプション・抜粋）も確かめてください。条件に合う記事がないときは、「条件に合う記事がありません。」と表示されます。</p>
+
+        <h3>抜粋を上書きしてしまった</h3>
+        <p>上書きした抜粋は、このプラグインでは元に戻せません。サイトのバックアップがあれば、そこから戻してください。次からは、登録する前に、一覧の「抜粋」の列で、いま入っている文章を確かめてください。</p>
+
+        <h3>利用料金を確かめたい</h3>
+        <p>利用料金は、OpenAI の管理画面で確かめられます。編集画面のパネルの「動作ログ」には、1 回の生成で使ったトークン数（利用料金のもとになる量）が記録されます。</p>
+
+        <h3>プラグインを削除すると、データはどうなる</h3>
+        <p>設定は消えます。記事ごとに保存したディスクリプションは、はじめの設定では残ります。くわしくは、設定画面の<a href="settings.html#delete-data">プラグイン削除時のデータ</a>をご覧ください。</p>
 
         <nav class="page-nav">
             <a href="bulk-generation.html" class="prev">&laquo; 一括ディスクリプション生成</a>
@@ -177,7 +308,7 @@
 
         <footer class="manual-footer">
             <p>作者: <a href="https://www.tsuyoshikashiwazaki.jp/profile/" target="_blank" rel="noopener">柏崎剛（Tsuyoshi Kashiwazaki）</a></p>
-            <p>プラグイン: Kashiwazaki SEO Auto Description v1.0.1</p>
+            <p>プラグイン: Kashiwazaki SEO Auto Description v1.0.2</p>
         </footer>
     </main>
     <div class="lightbox"></div>
