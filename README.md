@@ -9,6 +9,14 @@
 
 > このプラグイン自体は、ページに説明文（meta description）を出力しません。生成した文章は、抜粋に登録して、抜粋を説明文として出力するテーマや SEO プラグインと組み合わせるか、コピーして SEO プラグインなどの欄に貼り付けて使います。
 
+## 動画で見る
+
+キャンプのブログの記事を例に、AI が本文から説明文を書き、保存して抜粋に登録するまでを実演します。昔の記事をまとめて作る手順と、書きかけの記事での使い方もご覧ください。
+
+<a href="https://youtu.be/b25ZM3ALwrA"><img src="docs/images/youtube-demo.jpg" alt="Kashiwazaki SEO Auto Description で記事の説明文を AI に書いてもらう実演を YouTube で見る（6分20秒）" width="640"></a>
+
+▶ [YouTubeで動画を見る（6分20秒）](https://youtu.be/b25ZM3ALwrA)
+
 ## 主な機能
 
 - **編集画面で生成**
